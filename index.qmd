@@ -14,6 +14,9 @@ about:
     - icon: file-earmark-person
       text: CV
       href: files/CV-Doe.pdf
+    - icon: calendar-check
+      text: Book a meeting
+      href: "#book"
     - icon: envelope
       text: Email
       href: mailto:hello@peterdoe.com
@@ -27,3 +30,9 @@ I am a microeconomic theorist specializing in algorithmic market design.
 
 My [working papers](research.qmd) are on the Research page.
 This semester I teach [ECON 212: Principles of Microeconomics](econ212/index.qmd) and [ECON 312: Intermediate Microeconomics](econ312/index.qmd).
+
+## Book a meeting {#book}
+
+Pick any open slot below; a calendar invitation will follow by email.
+
+{{< include _includes/booking.md >}}

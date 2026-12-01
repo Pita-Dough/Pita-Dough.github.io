@@ -1,0 +1,17 @@
+/* Essays: the Faith and Pedagogy listing (faith-and-pedagogy/index.qmd) and the individual essay pages. */
+/* course.css hides Quarto's title block site-wide (course pages draw their own <h1>); essays need it back. */
+.essay-page #title-block-header, .essays-index #title-block-header { display: block; }
+.essay-title { display: inline-block; color: inherit; }
+.essay-meta { font-size: 0.85rem; opacity: 0.75; margin-top: 0.15rem; }
+.essay-desc { margin: 0.4rem 0 0; font-size: 0.95rem; }
+.essay-empty { font-style: italic; opacity: 0.75; }
+
+/* PDF button under an essay's title block. */
+.essay-tools { margin: -0.25rem 0 1.75rem; }
+.essay-tools .paper-btn { font-size: 0.8rem; padding: 0.25rem 0.7rem; }
+.essay-tools .bi { transform: none !important; }  /* papers.css rotates .bi inside .paper-btn (the abstract chevron) */
+.essay-tools .bi::before { margin-right: 0.35rem; vertical-align: -0.1em; }
+
+/* Reading column: essays are prose, so give lines room to breathe. */
+.essay-page main.content { font-size: 1.05rem; line-height: 1.7; }
+.essay-page main.content p { hyphens: auto; }

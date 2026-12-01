@@ -1,27 +1,12 @@
 ---
 title: "ECON 312: Intermediate Microeconomics"
-subtitle: "Fall 2026"
-listing:
-  - id: upcoming
-    contents: schedule.yml
-    template: ../_templates/upcoming.ejs
-    sort: false
-    sort-ui: false
-    filter-ui: false
-    page-size: 500
-    template-params:
-      moodle: "https://courses202608.hope.edu/"
-  - id: schedule
-    contents: schedule.yml
-    template: ../_templates/schedule.ejs
-    sort: false
-    sort-ui: false
-    filter-ui: false
-    page-size: 500
-    template-params:
-      moodle: "https://courses202608.hope.edu/"
+subtitle: "Not offered Spring 2027"
 page-layout: custom
 ---
+
+<!-- Clean slate (2026-12-01). The Fall 2026 page, schedule.yml and files are archived in
+     Cave/Class Archives/ECON 312/Fall 2026/Website/. To reopen the course, copy econ212/index.qmd
+     and give this folder a schedule.yml; materials then fill in by kind. -->
 
 ::: {.course-shell}
 
@@ -32,32 +17,18 @@ page-layout: custom
 ::: {.course-main}
 
 <h1 class="course-title">ECON 312: Intermediate Microeconomics</h1>
-<p class="course-subtitle">Fall 2026</p>
+<p class="course-subtitle">Not offered Spring 2027</p>
 
-::: {.moodle-banner}
-**Everything you submit goes through Moodle.** Notes, handouts and the schedule live here.
+## Materials {#materials-sec}
 
-[Open Moodle ↗](https://courses202608.hope.edu/){.submit-btn}
-:::
-
-::: {.course-jump}
-[Coming up](#coming-up)
-[Full schedule](#full-schedule)
-[Course information](#course-info)
-[Syllabus (PDF)](files/ECON312_Syllabus.pdf)
-:::
-
-## Coming up {#coming-up}
-
-::: {#upcoming}
-:::
-
-## Full schedule {#full-schedule}
-
-The highlighted row is the next class meeting; past meetings are dimmed.
-
-::: {#schedule}
-:::
+```{=html}
+<div class="mat-grid">
+<section class="mat-group"><h3>Lecture notes</h3><p class="mat-empty">Nothing posted yet.</p></section>
+<section class="mat-group"><h3>Class notes</h3><p class="mat-empty">Nothing posted yet.</p></section>
+<section class="mat-group"><h3>Handouts</h3><p class="mat-empty">Nothing posted yet.</p></section>
+<section class="mat-group"><h3>Practice exams</h3><p class="mat-empty">Nothing posted yet.</p></section>
+</div>
+```
 
 ## Course information {#course-info}
 
@@ -66,11 +37,8 @@ The highlighted row is the next class meeting; past meetings are dimmed.
 <tr><td>Instructor</td><td>Prof. Peter Doe</td></tr>
 <tr><td>Email</td><td><a href="mailto:doe42@hope.edu">doe42@hope.edu</a></td></tr>
 <tr><td>Office</td><td>Van Zoeren Hall 165A</td></tr>
-<tr><td>Office hours</td><td>By appointment: <a href="https://calendar.app.google/FCpRk1FR3hVpexGa9">book a time</a></td></tr>
-<tr><td>Meetings</td><td>MWF 1:00–1:50 PM</td></tr>
-<tr><td>Room</td><td>Van Zoeren Hall 298</td></tr>
+<tr><td>Office hours</td><td>By appointment: <a href="../index.html#book">book a time</a></td></tr>
 <tr><td>Textbook</td><td>Varian &amp; Melitz, <em>Intermediate Microeconomics with Calculus</em>, 2nd ed.</td></tr>
-<tr><td>Syllabus</td><td><a href="files/ECON312_Syllabus.pdf">PDF</a></td></tr>
 </table>
 ```
 

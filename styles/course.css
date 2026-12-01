@@ -110,17 +110,17 @@ table.course-info { width: auto !important; border-top: none !important; border-
 }
 .course-jump a:hover { background-color: var(--course-next-bg); text-decoration: none; }
 
-/* Keep brand + three links + dark-mode toggle on one row on a phone. */
+/* Narrow screens (<768px; above 700px the name otherwise truncates to "Pete..."): the brand on the first row, the links beneath it, wrapping to a second line
+   if needed ("Faith and Pedagogy" drops down below ~440px). Still flat, no hamburger. Checked 320-768px. */
 .navbar .nav-link .menu-text { white-space: nowrap; }
-@media (max-width: 575px) {
-  .navbar .navbar-container { flex-wrap: nowrap; }
-  .navbar .navbar-brand-container { flex: 0 0 auto; max-width: none !important; margin: 0 0.4rem 0 0 !important; }
-  .navbar .navbar-brand { margin-right: 0; }
+@media (max-width: 767px) {
+  .navbar .navbar-container { flex-wrap: wrap; padding-left: 0.5rem; padding-right: 0.5rem; }
+  .navbar .navbar-brand-container { flex: 0 0 100%; max-width: none !important; margin: 0 !important; order: 1; }
+  .navbar .navbar-brand { margin-right: 0; padding-bottom: 0.1rem; }
   .navbar .navbar-title { font-size: 1.05rem; white-space: nowrap; }
-  .navbar .navbar-nav { flex-direction: row; flex-wrap: nowrap; margin-right: auto; overflow: visible; }
-  .navbar .navbar-nav .nav-link { padding-left: 0.35rem; padding-right: 0.35rem; font-size: 0.9rem; }
-  .navbar .navbar-brand-container { order: 1; }
-  .navbar .navbar-nav { order: 2; }
+  .navbar .navbar-collapse { flex: 0 0 100%; order: 2; }
+  .navbar .navbar-nav { flex-direction: row; flex-wrap: wrap; justify-content: flex-start; column-gap: 0.35rem; width: 100%; margin-right: 0; overflow: visible; order: 2; }
+  .navbar .navbar-nav .nav-link { padding-left: 0.2rem; padding-right: 0.2rem; padding-top: 0.15rem; padding-bottom: 0.3rem; font-size: 0.8rem; }
   /* No room for the dark-mode toggle on a phone; light mode is the default anyway. */
   .navbar .quarto-navbar-tools { display: none; }
 }
@@ -206,3 +206,68 @@ svg.fig text { fill: currentColor; }
 .f-sub-eq { font-size: 10.5px; }
 .f-sub-s  { font-size: 9.5px; }
 .f-bc { stroke-width: 1.7; }
+
+/* ECON 395 panels: a third player color, colored text, and the thick 'chosen' strategy line */
+.c3 { stroke: var(--fig-red); }
+.f-dot-3 { fill: var(--fig-red); }
+svg.fig text.tc1, svg.fig tspan.tc1 { fill: var(--fig-1); }
+svg.fig text.tc2, svg.fig tspan.tc2 { fill: var(--fig-2); }
+svg.fig text.tc3, svg.fig tspan.tc3 { fill: var(--fig-red); }
+.f-chosen { stroke-width: 3; }
+
+/* ---------- Office-hours booking widget (Google Calendar appointment schedule) ---------- */
+/* Google renders the widget light-only, so it sits on its own white card in both themes. */
+.booking-card {
+  background: #fff;
+  border: 1px solid var(--paper-rule);
+  border-radius: 0.5rem;
+  overflow: hidden;
+  margin: 0.5rem 0 0.4rem;
+}
+.booking-card iframe { display: block; width: 100%; height: 720px; border: 0; }
+.booking-fallback { font-size: 0.85rem; opacity: 0.85; margin-bottom: 0; }
+@media (max-width: 640px) { .booking-card iframe { height: 660px; } }
+
+/* Calendar grid (econ212 "Calendar" section; _templates/calendar.ejs). Unit tints set in light.scss / dark.scss. */
+.cal-legend { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0 0 0.8rem; }
+.cal-chip { font-size: 0.82rem; padding: 0.15rem 0.6rem; border-radius: 0.3rem; white-space: nowrap; }
+.cal { display: grid; grid-template-columns: 3.4rem repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--paper-rule); }
+.cal-hd { font-size: 0.8rem; opacity: 0.7; padding: 0.4rem 0.3rem; border-bottom: 1px solid var(--paper-rule); }
+.cal-wk { font-weight: 600; opacity: 0.6; padding: 0.55rem 0.3rem; border-bottom: 1px solid var(--paper-rule); }
+.cal-cell, .cal-span { padding: 0.3rem; border-bottom: 1px solid var(--paper-rule); display: flex; }
+.cal-cell > .cal-card { flex: 1 1 auto; }
+.cal-span { grid-column: 2 / 5; display: flex; gap: 0.6rem; }
+.cal-span > .cal-card { flex: 1 1 0; }
+.cal-card { border-radius: 0.35rem; padding: 0.4rem 0.55rem; display: flex; flex-direction: column; gap: 0.1rem; }
+.cal-date { font-size: 0.75rem; opacity: 0.75; white-space: nowrap; }
+.cal-topic { font-weight: 600; line-height: 1.25; }
+.cal-notes { font-size: 0.8rem; font-style: italic; opacity: 0.85; }
+.cal-mat a { display: inline-block; margin-right: 0.6rem; font-size: 0.8rem; }
+.cal-u1 { background-color: var(--cal-u1); }
+.cal-u2 { background-color: var(--cal-u2); }
+.cal-u3 { background-color: var(--cal-u3); }
+.cal-u4 { background-color: var(--cal-u4); }
+.cal-card.cal-exam { background-color: var(--cal-exam-bg); color: var(--cal-exam-fg); }
+.cal-card.cal-exam a { color: inherit; }
+.cal-card.cal-noclass { background: repeating-linear-gradient(135deg, transparent 0 7px, var(--paper-rule) 7px 9px); color: var(--course-noclass-fg); }
+.cal-card.is-past { opacity: 0.5; }
+.cal-card.is-next { box-shadow: 0 0 0 2px var(--course-next-border); }
+@media (max-width: 640px) {
+  .cal { grid-template-columns: minmax(0, 1fr); border-top: none; }
+  .cal-hd { display: none; }
+  .cal-wk { border: none; padding: 0.9rem 0 0.2rem; opacity: 0.8; }
+  .cal-wk::before { content: "Week "; }
+  .cal-cell, .cal-span { border: none; padding: 0.2rem 0; grid-column: auto; }
+  .cal-cell:empty { display: none; }
+  .cal-span { flex-direction: column; gap: 0.3rem; }
+}
+
+/* Course materials (by kind) and the collapsible full schedule (2026-12-01) */
+.mat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 0.6rem 1.5rem; margin-bottom: 1rem; }
+.mat-group h3 { font-size: 1.05rem; margin: 0.4rem 0 0.3rem; }
+.mat-list { list-style: none; padding-left: 0; margin: 0; }
+.mat-list li { margin: 0.15rem 0; }
+.mat-date { font-size: 0.8rem; opacity: 0.7; margin-left: 0.3rem; }
+.mat-empty { font-size: 0.9rem; opacity: 0.65; font-style: italic; margin: 0; }
+details.sched-details { margin: 0.5rem 0 1.5rem; }
+details.sched-details > summary { cursor: pointer; font-weight: 500; font-size: 1.15rem; padding: 0.3rem 0; }

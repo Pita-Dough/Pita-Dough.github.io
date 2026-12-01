@@ -1,0 +1,31 @@
+```{=html}
+<%
+  // Course materials, grouped by kind. Every file is attached to its class day in schedule.yml:
+  //   materials:
+  //   - label: 'Ch. 5 notes'
+  //     href: files/lecture-notes/ch5_elasticity.pdf
+  //     kind: lecture-notes        # lecture-notes | class-notes | handouts | practice-exams | problem-sets
+  // A material without a kind is listed under "Other".
+  const order = (templateParams.kinds || 'lecture-notes,class-notes,handouts,practice-exams').split(',');
+  const names = { 'lecture-notes': 'Lecture notes', 'class-notes': 'Class notes', 'handouts': 'Handouts',
+                  'practice-exams': 'Practice exams', 'problem-sets': 'Problem sets', 'other': 'Other' };
+  const groups = {};
+  for (const r of items) for (const m of (r.materials || [])) {
+    const k = (m.kind && order.indexOf(m.kind) > -1) ? m.kind : 'other';
+    (groups[k] = groups[k] || []).push({ m: m, r: r });
+  }
+  const kinds = order.concat(groups.other ? ['other'] : []);
+%>
+<div class="mat-grid">
+<% for (const k of kinds) { %>
+<section class="mat-group" id="mat-<%= k %>">
+<h3><%= names[k] || k %></h3>
+<% if (!groups[k]) { %><p class="mat-empty">Nothing posted yet.</p><% } else { %>
+<ul class="mat-list">
+<% for (const g of groups[k]) { %><li><a href="<%- g.m.href %>"><%= g.m.label %></a> <span class="mat-date"><%= g.r.day %></span></li><% } %>
+</ul>
+<% } %>
+</section>
+<% } %>
+</div>
+```

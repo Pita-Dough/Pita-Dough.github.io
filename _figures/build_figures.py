@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Builds the four side-panel diagrams for the course pages.
+"""Builds the six side-panel diagrams for the course pages.
 
 Run from anywhere:  python3 _figures/build_figures.py
-Writes e212-left.html, e212-right.html, e312-left.html, e312-right.html next to this script.
+Writes e212-left/right.html, e312-left/right.html and e395-left/right.html next to this script.
 Each file is a raw-HTML block that the course pages pull in with {{< include >}}.
 
 The diagrams are deliberately sparse: curves, a few symbols, no sentences.
@@ -308,8 +308,134 @@ def e312_right():
     return svg(int(BY1 + 24), "Edgeworth box: indifference curves through the endowment, the lens of mutually beneficial trades, the contract curve and the core", "\n".join(b), defs), info
 
 
+# ---------------------------------------------------------------- ECON 395, left (Ch. 3 Street-Garden game)
+def e395_left():
+    """The ch. 3 Street-Garden tree: Emily, Nina, Talia contribute (C) or don't (D) in turn.
+    Payoff vectors (Emily, Nina, Talia), in the notes' numbers. Rollback choices are drawn thick
+    in the mover's color; the equilibrium leaf gets a wash."""
+    pay = [(3, 3, 3), (3, 3, 4), (3, 4, 3), (1, 2, 2),     # Emily C: Nina C (T: C, D), Nina D (T: C, D)
+           (4, 3, 3), (2, 1, 2), (2, 2, 1), (2, 2, 2)]     # Emily D: Nina C, Nina D
+    # rollback: Talia (index 2) at each of four nodes, then Nina (1), then Emily (0)
+    t_pick = [0 if pay[2 * k][2] > pay[2 * k + 1][2] else 1 for k in range(4)]
+    t_val = [pay[2 * k + t_pick[k]] for k in range(4)]
+    n_pick = [0 if t_val[2 * k][1] > t_val[2 * k + 1][1] else 1 for k in range(2)]
+    n_val = [t_val[2 * k + n_pick[k]] for k in range(2)]
+    e_pick = 0 if n_val[0][0] > n_val[1][0] else 1
+    eq_leaf = 4 * e_pick + 2 * n_pick[e_pick] + t_pick[2 * e_pick + n_pick[e_pick]]
+    assert (t_pick, n_pick, e_pick) == ([1, 0, 0, 1], [1, 0], 1)    # no ties anywhere
+    assert pay[eq_leaf] == (4, 3, 3)                                # Emily free-rides; Nina and Talia build it
+
+    L0, dx = 22.0, 33.7
+    xl = [L0 + i * dx for i in range(8)]
+    xt = [(xl[2 * k] + xl[2 * k + 1]) / 2 for k in range(4)]
+    xn = [(xt[2 * k] + xt[2 * k + 1]) / 2 for k in range(2)]
+    xe = (xn[0] + xn[1]) / 2
+    yE, yN, yT, yL = 28, 102, 176, 250
+    cols = ["1", "2", "3"]                                          # Emily, Nina, Talia
+
+    b = []
+    eq_x = xl[eq_leaf]
+    b.append(f'<rect x="{n(eq_x-13)}" y="{n(yL+3)}" width="26" height="44" rx="5" class="f-wash0"/>')
+
+    def edge(x0, y0, x1, y1, chosen, who):
+        cls = f"f-line c{who} f-chosen" if chosen else "f-line f-thin"
+        return f'<path d="M{n(x0)},{n(y0)} L{n(x1)},{n(y1)}" class="{cls}"/>'
+
+    def blabel(x0, y0, x1, y1, s, left):
+        mx, my = (x0 + x1) / 2, (y0 + y1) / 2
+        return txt(mx + (-6 if left else 6), my - 2, s, "f-s", "end" if left else "start")
+
+    for k, x in enumerate(xn):                                        # Emily -> Nina
+        b.append(edge(xe, yE, x, yN, k == e_pick, 1))
+        b.append(blabel(xe, yE, x, yN, "CD"[k], k == 0))
+    for k, x in enumerate(xt):                                        # Nina -> Talia
+        p = xn[k // 2]
+        b.append(edge(p, yN, x, yT, (k % 2) == n_pick[k // 2], 2))
+        b.append(blabel(p, yN, x, yT, "CD"[k % 2], k % 2 == 0))
+    for i, x in enumerate(xl):                                        # Talia -> leaves
+        p = xt[i // 2]
+        b.append(edge(p, yT, x, yL, (i % 2) == t_pick[i // 2], 3))
+        b.append(blabel(p, yT, x, yL, "CD"[i % 2], i % 2 == 0))
+
+    b.append(dot(xe, yE, "f-dot-1"))
+    b.append(txt(xe, yE - 10, "E", "f-t f-b tc1", "middle"))
+    for x in xn:
+        b.append(dot(x, yN, "f-dot-2"))
+        b.append(txt(x, yN - 10, "N", "f-t f-b tc2 f-halo", "middle"))
+    for x in xt:
+        b.append(dot(x, yT, "f-dot-3"))
+        b.append(txt(x, yT - 10, "T", "f-t f-b tc3 f-halo", "middle"))
+    for i, x in enumerate(xl):
+        for j, v in enumerate(pay[i]):
+            cls = "f-t tc" + cols[j] + (" f-b" if i == eq_leaf else "")
+            b.append(txt(x, yL + 16 + 13 * j, str(v), cls, "middle"))
+    return svg(yL + 54, "Street-Garden game tree: three players contribute or not in turn; rollback choices are drawn thick and the equilibrium payoffs are shaded", "\n".join(b))
+
+
+# ---------------------------------------------------------------- ECON 395, right (Ch. 7 Battle of the Sexes)
+def e395_right():
+    """Best responses in the ch. 7 Battle of the Sexes, on the notes' (p, q) axes:
+    p = Prob(Row plays T), q = Prob(Column plays L). Three crossings = three Nash equilibria."""
+    A = {("T", "L"): (0, 0), ("T", "R"): (1, 2), ("B", "L"): (2, 1), ("B", "R"): (0, 0)}
+    uT = lambda q: q * A["T", "L"][0] + (1 - q) * A["T", "R"][0]
+    uB = lambda q: q * A["B", "L"][0] + (1 - q) * A["B", "R"][0]
+    uL = lambda p: p * A["T", "L"][1] + (1 - p) * A["B", "L"][1]
+    uR = lambda p: p * A["T", "R"][1] + (1 - p) * A["B", "R"][1]
+    qbar, pbar = 1 / 3, 1 / 3
+    assert abs(uT(qbar) - uB(qbar)) < 1e-12 and abs(uL(pbar) - uR(pbar)) < 1e-12
+    assert uT(0.1) > uB(0.1) and uT(0.9) < uB(0.9)      # Row: T (p = 1) below q-bar, B (p = 0) above
+    assert uL(0.1) > uR(0.1) and uL(0.9) < uR(0.9)      # Column: L (q = 1) below p-bar, R (q = 0) above
+
+    X0, X1, Y0, Yb = 46, 250, 22, 226
+
+    def X(p): return X0 + (X1 - X0) * p
+    def Y(q): return Yb - (Yb - Y0) * q
+
+    b = []
+    b.append(f'<rect x="{X0}" y="{Y0}" width="{X1-X0}" height="{Yb-Y0}" class="f-box"/>')
+    b.append(f'<path d="M{n(X(pbar))},{n(Yb)} V{n(Y(qbar))} H{n(X0)}" class="f-guide"/>')
+    row = [(0, 1), (0, qbar), (1, qbar), (1, 0)]          # p*(q)
+    col = [(0, 1), (pbar, 1), (pbar, 0), (1, 0)]          # q*(p)
+    b.append(f'<path d="{path([(X(p), Y(q)) for p, q in col])}" class="f-line c2 f-chosen"/>')
+    b.append(f'<path d="{path([(X(p), Y(q)) for p, q in row])}" class="f-line c1 f-chosen"/>')
+    for p, q in [(0, 1), (pbar, qbar), (1, 0)]:
+        b.append(dot(X(p), Y(q), "f-dot-ink"))
+    # axes, ticks
+    b.append(txt(X0 - 10, Yb + 4, "0", "f-s", "end"))
+    b.append(txt(X0 - 10, Y(qbar) + 4, "⅓", "f-s", "end"))
+    b.append(txt(X0 - 10, Y0 + 4, "1", "f-s", "end"))
+    b.append(txt(X0 - 24, (Y0 + Yb) / 2 + 4, "q", "f-t", "middle", 'font-style="italic"'))
+    b.append(txt(X(pbar), Yb + 15, "⅓", "f-s", "middle"))
+    b.append(txt(X1, Yb + 15, "1", "f-s", "middle"))
+    b.append(txt((X0 + X1) / 2 + 30, Yb + 17, "p", "f-t", "middle", 'font-style="italic"'))
+    # curve and equilibrium labels
+    b.append(txt(X(0.66), Y(qbar) - 8, sup("p", "*") + "(q)", "f-t f-b tc1 f-halo", "middle"))
+    b.append(txt(X(pbar) + 8, Y(0.72), sup("q", "*") + "(p)", "f-t f-b tc2 f-halo", "start"))
+    b.append(txt(X(pbar) + 9, Y(qbar) + 15, "(⅓, ⅓)", "f-s f-halo", "start"))
+    b.append(txt(X(0) + 9, Y(1) + 15, "(B, L)", "f-s f-halo", "start"))
+    b.append(txt(X(1) - 9, Y(0) - 8, "(T, R)", "f-s f-halo", "end"))
+
+    # the game itself, in the notes' layout: Row's payoff first (tc1), Column's second (tc2)
+    cw, ch = 58, 24
+    mx0 = W / 2 - cw + 18
+    my0 = Yb + 46
+    b.append(txt(mx0 + cw / 2, my0 - 6, "L <tspan class=\"f-sub-s\">(q)</tspan>", "f-s", "middle"))
+    b.append(txt(mx0 + 1.5 * cw, my0 - 6, "R <tspan class=\"f-sub-s\">(1−q)</tspan>", "f-s", "middle"))
+    for i, (r, lab) in enumerate([("T", "(p)"), ("B", "(1−p)")]):
+        y = my0 + ch * i
+        b.append(txt(mx0 - 6, y + ch / 2 + 4, f'<tspan class="f-sub-s">{lab}</tspan> {r}', "f-s", "end"))
+        for j, c in enumerate(["L", "R"]):
+            x = mx0 + cw * j
+            b.append(f'<rect x="{n(x)}" y="{n(y)}" width="{cw}" height="{ch}" class="f-box"/>')
+            u1, u2 = A[r, c]
+            b.append(f'<text x="{n(x + cw/2)}" y="{n(y + ch/2 + 4)}" class="f-t" text-anchor="middle">'
+                     f'<tspan class="tc1">{u1}</tspan>, <tspan class="tc2">{u2}</tspan></text>')
+    return svg(int(my0 + 2 * ch + 10), "Battle of the Sexes: Row's and Column's best-response curves cross three times, at two pure and one mixed Nash equilibrium", "\n".join(b))
+
+
 if __name__ == "__main__":
-    outs = {"e212-left": e212_left(), "e212-right": e212_right(), "e312-left": e312_left()}
+    outs = {"e212-left": e212_left(), "e212-right": e212_right(), "e312-left": e312_left(),
+            "e395-left": e395_left(), "e395-right": e395_right()}
     right, info = e312_right()
     outs["e312-right"] = right
     for name, s in outs.items():

@@ -1,0 +1,48 @@
+```{=html}
+<%
+  // Group rows by week, keeping file order.
+  const weeks = [];
+  for (const r of items) {
+    const last = weeks[weeks.length - 1];
+    if (last && last.week === r.week) last.rows.push(r); else weeks.push({ week: r.week, rows: [r] });
+  }
+  // Legend: one chip per unit, labelled from that unit's exam row.
+  const units = {};
+  for (const r of items) if (r.type === 'exam' && r.unit && !units[r.unit]) units[r.unit] = r;
+  const card = (r) => {
+%>
+<div class="cal-card cal-<%= r.type %><% if (r.unit) { %> cal-u<%= r.unit %><% } %>" data-iso="<%= r.iso %>">
+<span class="cal-date"><%= r.day %></span>
+<span class="cal-topic"><%= r.topic %></span>
+<% if (r.notes && r.notes !== 'No Class') { %><span class="cal-notes"><%= r.notes %></span><% } %>
+<% if (r.materials) { %><span class="cal-mat"><% for (const m of r.materials) { %><a href="<%- m.href %>"><%= m.label %></a><% } %></span><% } %>
+</div>
+<% }; %>
+<div class="cal-legend">
+<% for (const u of Object.keys(units).sort()) { const e = units[u]; %>
+<span class="cal-chip cal-u<%= u %>">Unit <%= u %> · <%= e.topic.split(' — ')[0].split(' (')[0] %> <%= e.day %></span>
+<% } %>
+</div>
+<div class="cal">
+<div class="cal-hd">Wk</div><div class="cal-hd">Monday</div><div class="cal-hd">Wednesday</div><div class="cal-hd">Friday</div>
+<% for (const w of weeks) { %>
+<div class="cal-wk"><%= (typeof w.week === 'number') ? w.week : w.week %></div>
+<% if (w.week === 'Finals' || (w.rows.length === 1 && w.rows[0].day.indexOf('–') > -1)) { %>
+<div class="cal-span"><% for (const r of w.rows) { card(r); } %></div>
+<% } else { for (const d of ['Mon', 'Wed', 'Fri']) { const r = w.rows.find(x => x.day.indexOf(d) === 0); %>
+<div class="cal-cell"><% if (r) { card(r); } %></div>
+<% } } %>
+<% } %>
+</div>
+<script>
+(function () {
+  const d = new Date(), p = n => String(n).padStart(2, '0');
+  const today = d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate());
+  let marked = false;
+  document.querySelectorAll('.cal-card').forEach(function (c) {
+    if (c.dataset.iso < today) { c.classList.add('is-past'); }
+    else if (!marked && !c.classList.contains('cal-noclass')) { c.classList.add('is-next'); marked = true; }
+  });
+})();
+</script>
+```

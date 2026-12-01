@@ -1,6 +1,6 @@
 ---
 title: "ECON 212: Principles of Microeconomics"
-subtitle: "Fall 2026"
+subtitle: "Spring 2027"
 listing:
   - id: upcoming
     contents: schedule.yml
@@ -10,7 +10,23 @@ listing:
     filter-ui: false
     page-size: 500
     template-params:
-      moodle: "https://courses202608.hope.edu/course/view.php?id=1874"
+      moodle: "https://courses202701.hope.edu/"
+  - id: cal
+    contents: schedule.yml
+    template: ../_templates/calendar.ejs
+    sort: false
+    sort-ui: false
+    filter-ui: false
+    page-size: 500
+  - id: materials
+    contents: schedule.yml
+    template: ../_templates/materials.ejs
+    sort: false
+    sort-ui: false
+    filter-ui: false
+    page-size: 500
+    template-params:
+      kinds: "lecture-notes,class-notes,handouts,practice-exams"
   - id: schedule
     contents: schedule.yml
     template: ../_templates/schedule.ejs
@@ -19,7 +35,7 @@ listing:
     filter-ui: false
     page-size: 500
     template-params:
-      moodle: "https://courses202608.hope.edu/course/view.php?id=1874"
+      moodle: "https://courses202701.hope.edu/"
 page-layout: custom
 ---
 
@@ -32,17 +48,18 @@ page-layout: custom
 ::: {.course-main}
 
 <h1 class="course-title">ECON 212: Principles of Microeconomics</h1>
-<p class="course-subtitle">Fall 2026</p>
+<p class="course-subtitle">Spring 2027</p>
 
 ::: {.moodle-banner}
 **Everything you submit goes through Moodle.** Notes, handouts and the schedule live here.
 
-[Open Moodle ↗](https://courses202608.hope.edu/course/view.php?id=1874){.submit-btn}
+[Open Moodle ↗](https://courses202701.hope.edu/){.submit-btn}
 :::
 
 ::: {.course-jump}
 [Coming up](#coming-up)
-[Full schedule](#full-schedule)
+[Calendar](#calendar)
+[Materials](#materials-sec)
 [Course information](#course-info)
 [Syllabus (PDF)](files/ECON212_Syllabus.pdf)
 :::
@@ -52,12 +69,26 @@ page-layout: custom
 ::: {#upcoming}
 :::
 
-## Full schedule {#full-schedule}
+## Calendar {#calendar}
 
-The highlighted row is the next class meeting; past meetings are dimmed.
+::: {#cal}
+:::
+
+## Materials {#materials-sec}
+
+::: {#materials}
+:::
+
+```{=html}
+<details class="sched-details" id="full-schedule"><summary>Full schedule (table)</summary>
+```
 
 ::: {#schedule}
 :::
+
+```{=html}
+</details>
+```
 
 ## Course information {#course-info}
 
@@ -66,9 +97,9 @@ The highlighted row is the next class meeting; past meetings are dimmed.
 <tr><td>Instructor</td><td>Prof. Peter Doe</td></tr>
 <tr><td>Email</td><td><a href="mailto:doe42@hope.edu">doe42@hope.edu</a></td></tr>
 <tr><td>Office</td><td>Van Zoeren Hall 165A</td></tr>
-<tr><td>Office hours</td><td>By appointment: <a href="https://calendar.app.google/FCpRk1FR3hVpexGa9">book a time</a></td></tr>
+<tr><td>Office hours</td><td>By appointment: <a href="../index.html#book">book a time</a></td></tr>
 <tr><td>Meetings</td><td>Sec. 01: MWF 8:30–9:20 AM<br>Sec. 02: MWF 9:30–10:20 AM</td></tr>
-<tr><td>Room</td><td>Science Center 3130</td></tr>
+<tr><td>Room</td><td>Dimnent Memorial Chapel B14</td></tr>
 <tr><td>Textbook</td><td>Mankiw, <em>Principles of Microeconomics</em>, 11th ed. (via MindTap)</td></tr>
 <tr><td>Syllabus</td><td><a href="files/ECON212_Syllabus.pdf">PDF</a></td></tr>
 </table>

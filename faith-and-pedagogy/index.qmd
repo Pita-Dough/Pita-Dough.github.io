@@ -1,0 +1,18 @@
+---
+title: "Faith and Pedagogy"
+body-classes: essays-index
+listing:
+  id: essays
+  contents: "*/index.qmd"
+  template: ../_templates/essays.ejs
+  sort: "date desc"
+  sort-ui: false
+  filter-ui: false
+  page-size: 500
+  fields: [title, subtitle, date, description, pdf]
+---
+
+Essays and resources for integrating faith into pedagogy.
+
+::: {#essays}
+:::

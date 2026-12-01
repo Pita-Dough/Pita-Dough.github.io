@@ -1,0 +1,19 @@
+```{=html}
+<% if (items.length === 0) { %>
+<p class="essay-empty">Nothing posted yet.</p>
+<% } else { %>
+<ol class="paper-list essay-list">
+<% for (const e of items) { const dir = e.path.replace(/[^/]*$/, ""); %>
+  <li class="paper">
+    <a class="paper-title essay-title" href="<%- e.path %>"><%= e.title %></a>
+    <div class="essay-meta"><%= e.date %><% if (e.subtitle) { %> · <%= e.subtitle %><% } %></div>
+    <% if (e.description) { %><p class="essay-desc"><%= e.description %></p><% } %>
+    <div class="paper-links">
+      <a class="paper-btn" href="<%- e.path %>">Read</a>
+      <% if (e.pdf) { %><a class="paper-btn" href="<%- dir + e.pdf %>">PDF</a><% } %>
+    </div>
+  </li>
+<% } %>
+</ol>
+<% } %>
+```

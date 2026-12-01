@@ -1,0 +1,114 @@
+---
+title: "ECON 395: Game Theory"
+subtitle: "Spring 2027"
+listing:
+  - id: upcoming
+    contents: schedule.yml
+    template: ../_templates/upcoming.ejs
+    sort: false
+    sort-ui: false
+    filter-ui: false
+    page-size: 500
+    template-params:
+      moodle: "https://courses202701.hope.edu/"  # TODO: confirm the Spring 2027 Moodle URL
+  - id: cal
+    contents: schedule.yml
+    template: ../_templates/calendar.ejs
+    sort: false
+    sort-ui: false
+    filter-ui: false
+    page-size: 500
+  - id: materials
+    contents: schedule.yml
+    template: ../_templates/materials.ejs
+    sort: false
+    sort-ui: false
+    filter-ui: false
+    page-size: 500
+    template-params:
+      kinds: "lecture-notes,class-notes,handouts,problem-sets,practice-exams"
+  - id: schedule
+    contents: schedule.yml
+    template: ../_templates/schedule.ejs
+    sort: false
+    sort-ui: false
+    filter-ui: false
+    page-size: 500
+    template-params:
+      moodle: "https://courses202701.hope.edu/"  # TODO: confirm the Spring 2027 Moodle URL
+page-layout: custom
+---
+
+::: {.course-shell}
+
+::: {.course-fig .course-fig-l}
+{{< include ../_figures/e395-left.html >}}
+:::
+
+::: {.course-main}
+
+<h1 class="course-title">ECON 395: Game Theory</h1>
+<p class="course-subtitle">Spring 2027</p>
+
+::: {.moodle-banner}
+**Everything you submit goes through Moodle.** Notes, handouts and the schedule live here.
+
+[Open Moodle ↗](https://courses202701.hope.edu/){.submit-btn}
+:::
+
+::: {.course-jump}
+[Coming up](#coming-up)
+[Calendar](#calendar)
+[Materials](#materials-sec)
+[Course information](#course-info)
+[Syllabus (PDF)](files/ECON395_Syllabus.pdf)
+:::
+
+## Coming up {#coming-up}
+
+::: {#upcoming}
+:::
+
+## Calendar {#calendar}
+
+::: {#cal}
+:::
+
+## Materials {#materials-sec}
+
+::: {#materials}
+:::
+
+```{=html}
+<details class="sched-details" id="full-schedule"><summary>Full schedule (table)</summary>
+```
+
+::: {#schedule}
+:::
+
+```{=html}
+</details>
+```
+
+## Course information {#course-info}
+
+```{=html}
+<table class="course-info" data-quarto-disable-processing="true">
+<tr><td>Instructor</td><td>Prof. Peter Doe</td></tr>
+<tr><td>Email</td><td><a href="mailto:doe42@hope.edu">doe42@hope.edu</a></td></tr>
+<tr><td>Office</td><td>Van Zoeren Hall 165A</td></tr>
+<tr><td>Office hours</td><td>By appointment: <a href="../index.html#book">book a time</a></td></tr>
+<tr><td>Meetings</td><td>MWF 11:00–11:50 AM</td></tr>
+<tr><td>Room</td><td>Dimnent Memorial Chapel B11</td></tr>
+<tr><td>Textbook</td><td>Dixit, Skeath &amp; McAdams, <em>Games of Strategy</em>, 6th ed. (via Norton)</td></tr>
+<tr><td>Syllabus</td><td><a href="files/ECON395_Syllabus.pdf">PDF</a></td></tr>
+</table>
+```
+
+:::
+
+::: {.course-fig .course-fig-r}
+{{< include ../_figures/e395-right.html >}}
+:::
+
+:::
