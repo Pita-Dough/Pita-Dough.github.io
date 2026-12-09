@@ -1,0 +1,4 @@
+# ECON 212 announcements, newest first. WRITTEN by _schedule/post_announcements.py from the
+# approved announcements .txt in Cave. JSON (valid YAML): keep it JSON if you edit by hand.
+# Fields: iso (YYYY-MM-DD), day (label shown), groups: [{heading, items: [text, ...]}].
+[]

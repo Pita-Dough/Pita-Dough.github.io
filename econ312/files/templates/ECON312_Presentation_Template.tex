@@ -1,0 +1,114 @@
+%% ============================================================
+%%  ECON 312 --- Research Proposal Lightning Presentation
+%% ============================================================
+%%  Three slides, one per required component.  Three minutes.
+%%
+%%  Set the category in \subtitle below --- Foundational,
+%%  Extension, or Application --- and use that category's three
+%%  prompts, which are listed in the comment above each frame.
+%%  Delete the prompts that do not apply to your category.
+%%
+%%  To compile: keep hopeBeamer.sty in the same folder as this
+%%  file and run pdflatex twice.  (On Overleaf: upload
+%%  hopeBeamer.sty into the project, then Recompile.)
+%%
+%%  Submit the PDF --- not the .tex --- via Moodle by 8:00AM on
+%%  the day of class, together with the written proposal.
+%% ============================================================
+
+\documentclass[aspectratio=169,11pt]{beamer}
+\usepackage[lightning]{hopeBeamer}
+
+\course{ECON 312}
+\semester{Fall 2026}
+\team{Team 0 --- Name, Name, Name, Name}
+
+\begin{document}
+
+%% ------------------------------------------------------------
+%%  Slide 1 of 3 --- component (a)
+%% ------------------------------------------------------------
+%%  Foundational: which model interests you, and which piece of it?
+%%  Extension:    which model, and what stylized fact can it not
+%%                accommodate?
+%%  Application:  what is the problem or circumstance, and how does
+%%                it relate to the model?
+\begin{frame}{The model, and the piece of it in question}
+	\framesubtitle{Foundational \quad / \quad Extension \quad / \quad Application --- delete two}
+
+	\begin{itemize}
+		\item The model, named, with the assumption or margin you are after.
+	\end{itemize}
+
+	\begin{keybox}
+		The result as class left it:
+		\[
+		\max_{x} \; U(x) \st p\cdot x \le m .
+		\]
+	\end{keybox}
+
+	\takeaway{The question, stated as a question.}
+\end{frame}
+
+%% ------------------------------------------------------------
+%%  Slide 2 of 3 --- component (b)
+%% ------------------------------------------------------------
+%%  Foundational: what is the interpretation of the change, form,
+%%                or failure, and why does it matter?
+%%  Extension:    how would you integrate this into the model, and
+%%                why in this fashion?
+%%  Application:  why is this an important problem, and why would
+%%                knowing the answer make a difference?
+\begin{frame}{What changes, and why it matters}
+
+	\twocol[0.52]{%
+		\begin{itemize}
+			\item The change you propose, precisely.
+			\item Why this way and not another.
+		\end{itemize}
+
+		\[
+		\pd{\lag}{x} = 0
+		\]
+	}{%
+		% A figure, an isoquant, a table of comparative statics:
+		%   \pic[0.9]{isoquants.pdf}
+		% Delete the placeholder below once you have one.
+		\begin{keybox}[colback=white,halign=center,valign=center,height=3.4cm]
+			{\color{InkGray}\itshape Figure goes here}
+		\end{keybox}
+	}
+
+	\takeaway{What we would learn that we do not already know.}
+\end{frame}
+
+%% ------------------------------------------------------------
+%%  Slide 3 of 3 --- component (c)
+%% ------------------------------------------------------------
+%%  Foundational and Extension: what would a solution likely look
+%%                like?
+%%  Application:  what data would you need, and what do you expect
+%%                the answer to look like?
+\begin{frame}{What a solution would look like}
+
+	\begin{enumerate}
+		\item The form the answer takes --- a sign, a bound, an elasticity.
+		\begin{enumerate}
+			\item What would falsify it.
+		\end{enumerate}
+		\item The data, if the proposal is empirical.
+	\end{enumerate}
+
+	\takeaway{The answer we expect, and what would change our minds.}
+
+	\source{Literature, data source, or replication file, if any}
+\end{frame}
+
+%% Anything beyond three slides goes after \backupslides --- it is
+%% numbered "backup" and does not count against the three.  Useful
+%% for the derivation someone will ask about; not for the talk.
+% \backupslides
+% \begin{frame}{Backup: the derivation}
+% \end{frame}
+
+\end{document}

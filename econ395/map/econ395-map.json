@@ -1,0 +1,641 @@
+{
+ "_readme": "ECON 395 course map. Content and positions live here; course-map.js only draws. Positions: x, y on a 100 x 100 grid (x left to right, y top to bottom). Links come from schedule.yml (a chapter shows every material on its class days); 'links' below adds a file to a chapter once it is posted anywhere. Spec: Cave/ECON 395/Course Map/ECON395_Course_Map_Build_Spec.md.",
+ "course": {
+  "id": "econ395",
+  "title": "ECON 395: Game Theory",
+  "term": "Spring 2027"
+ },
+ "regions": [
+  {
+   "id": "B1",
+   "n": 1,
+   "label": "Sequential → simultaneous games",
+   "short": "Sequential → simultaneous",
+   "frame": [
+    22,
+    3,
+    97,
+    38
+   ],
+   "lab": {
+    "x": 24.5,
+    "y": 3,
+    "anchor": "start"
+   },
+   "caption": "Conflict + cooperative · No pre-game · No uncertainty · One time · Noncooperative"
+  },
+  {
+   "id": "B2",
+   "n": 2,
+   "label": "Building markets with less information",
+   "short": "Less information",
+   "frame": [
+    22,
+    43,
+    97,
+    69
+   ],
+   "lab": {
+    "x": 96.5,
+    "y": 40.6,
+    "anchor": "end"
+   },
+   "arrowTo": [
+    90.5,
+    43.8
+   ]
+  },
+  {
+   "id": "B3",
+   "n": 3,
+   "label": "Understanding group interactions",
+   "short": "Group interactions",
+   "frame": [
+    22,
+    74,
+    97,
+    99.5
+   ],
+   "lab": {
+    "x": 96.5,
+    "y": 71.6,
+    "anchor": "end"
+   },
+   "arrowTo": [
+    92,
+    74.8
+   ]
+  }
+ ],
+ "exams": [
+  {
+   "id": "E1",
+   "label": "Exam 1",
+   "match": "^Exam 1",
+   "covers": "Chs. 0, 2, 3, 4 and 6",
+   "after": "ch6",
+   "x": 55,
+   "y": 33.5
+  },
+  {
+   "id": "E2",
+   "label": "Exam 2",
+   "match": "^Exam 2",
+   "covers": "Chs. 7 and 9",
+   "after": "ch9",
+   "x": 45.5,
+   "y": 57
+  },
+  {
+   "id": "E3",
+   "label": "Exam 3",
+   "match": "^Exam 3",
+   "covers": "Chs. 14, 15 and 10",
+   "after": "ch10",
+   "x": 52,
+   "y": 87
+  },
+  {
+   "id": "F",
+   "label": "Final",
+   "match": "^Final",
+   "covers": "Ch. 11 and Special Topics",
+   "after": "special",
+   "x": 40.5,
+   "y": 97.2,
+   "anchor": "start"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "ch0",
+   "region": null,
+   "label": "Ch. 0",
+   "title": "Introduction",
+   "short": "Introduction",
+   "role": "start",
+   "exam": "E1",
+   "x": 10,
+   "y": 10,
+   "fits": "What makes something a game, and the games we play on day one.",
+   "outline": [
+    "Who we are",
+    "Key features of a game: multiplayer, fixed rules, clear payoffs (not always winners and losers), self-interested",
+    "Key terms: strategy, rationality",
+    "How we do things",
+    "What we do: gamer tags, the potato game, guess 2/3 of the average"
+   ],
+   "links": {
+    "lecture": [
+     {
+      "file": "ch0_introduction.pdf",
+      "label": "Introduction"
+     }
+    ]
+   }
+  },
+  {
+   "id": "ch2",
+   "region": null,
+   "label": "Ch. 2",
+   "title": "Why Game Theory?",
+   "short": "Why Game Theory?",
+   "role": "start2",
+   "exam": "E1",
+   "x": 10,
+   "y": 23.5,
+   "fits": "Why we study games (explanation, prediction, advice: “#3 is most interesting, but #1 is most frequent”), the two assumptions that make prediction possible, and six ways to classify a game.",
+   "outline": [
+    "Purpose of study",
+    "Two main assumptions: rationality (in 3 parts), common knowledge of the rules",
+    "What a game is",
+    "Classifying games, six ways",
+    "Structure of the rest of class (this map)"
+   ],
+   "links": {
+    "lecture": [
+     {
+      "file": "ch2_why_game_theory.pdf",
+      "label": "Why Game Theory?"
+     }
+    ]
+   }
+  },
+  {
+   "id": "ch3",
+   "region": "B1",
+   "label": "Ch. 3",
+   "title": "Sequential Move Games",
+   "short": "Sequential",
+   "exam": "E1",
+   "x": 30,
+   "y": 13.5,
+   "fits": "Players move in turn; the game is drawn as a tree and solved from the end backward.",
+   "outline": [
+    "The Bottle Imp",
+    "The parts of a game tree (the extensive form)",
+    "Solving by rollback: best move at the last nodes, prune, repeat",
+    "Strategies as complete plans (king and nobles)",
+    "The street-garden game",
+    "The centipede game",
+    "Where do we go from here?"
+   ],
+   "links": {
+    "lecture": [
+     {
+      "file": "ch3_sequential_move_games.pdf",
+      "label": "Sequential move games"
+     }
+    ],
+    "handouts": [
+     {
+      "file": "Ch03-Street-Garden.pdf",
+      "label": "Street-garden handout"
+     }
+    ]
+   }
+  },
+  {
+   "id": "ch6",
+   "region": "B1",
+   "label": "Ch. 6",
+   "title": "Combining Sequential & Simultaneous Moves",
+   "short": "Combining",
+   "exam": "E1",
+   "x": 59,
+   "y": 13.5,
+   "olSide": "right",
+   "fits": "Nash needs rational play only at nodes actually reached; rollback needs it at all nodes, off the path too.",
+   "outline": [
+    "Sequential as simultaneous",
+    "Simultaneous as sequential",
+    "Games with both"
+   ],
+   "olMarks": "ABC",
+   "links": {
+    "lecture": [
+     {
+      "file": "ch6_combining_sequential_simultaneous.pdf",
+      "label": "Combining sequential & simultaneous moves"
+     }
+    ]
+   }
+  },
+  {
+   "id": "ch4",
+   "region": "B1",
+   "label": "Ch. 4",
+   "title": "Simultaneous Move Games",
+   "short": "Simultaneous",
+   "exam": "E1",
+   "x": 88,
+   "y": 13.5,
+   "fits": "Players act without knowing the others’ actions; “our quest: select the equilibrium outcome.”",
+   "outline": [
+    "Dominant strategies",
+    "Iterated elimination of dominated strategies (IEDS)",
+    "Can IEDS solve every game?",
+    "Nash equilibrium",
+    "Nash in 3×3 games and a game show",
+    "Stepping back: IEDS vs. Nash",
+    "Weak dominance"
+   ],
+   "note": "From ECON 212: oligopoly (its Ch. 18)",
+   "links": {
+    "lecture": [
+     {
+      "file": "ch4_simultaneous_move_games.pdf",
+      "label": "Simultaneous move games"
+     }
+    ],
+    "handouts": [
+     {
+      "file": "Ch04-IEDS-Steps.pdf",
+      "label": "IEDS steps handout"
+     }
+    ]
+   }
+  },
+  {
+   "id": "ch7",
+   "region": "B1",
+   "label": "Ch. 7",
+   "title": "Mixed Strategies",
+   "short": "Mixed",
+   "exam": "E2",
+   "x": 88,
+   "y": 31.5,
+   "olSide": "left",
+   "fits": "Some games have no pure-strategy Nash equilibrium; “our model has been too small,” so open up the strategy space.",
+   "outline": [
+    "What would make mixing a reasonable response?",
+    "Battle of the sexes",
+    "Incentives in a mixed Nash",
+    "Nash in a 3×2 game",
+    "3×3 Nash equilibrium"
+   ],
+   "links": {
+    "lecture": [
+     {
+      "file": "ch7_mixed_strategies.pdf",
+      "label": "Mixed strategies"
+     }
+    ]
+   }
+  },
+  {
+   "id": "ch9",
+   "region": "B2",
+   "label": "Ch. 9",
+   "title": "Uncertainty & Information",
+   "subtitle": "Asymmetric info",
+   "short": "Information",
+   "exam": "E2",
+   "x": 32,
+   "y": 49.5,
+   "fits": "So far, all uncertainty was strategic (created by the players) and symmetric (we all knew the same things); now randomness comes from the rules of the game, and players are asymmetrically informed.",
+   "outline": [
+    "Three things about risk",
+    "The market for lemons and adverse selection",
+    "Signaling and screening",
+    "A two-player signaling game and Bayes’ rule",
+    "Chicken with private information (cut-off strategies)",
+    "Purification"
+   ],
+   "links": {
+    "lecture": [
+     {
+      "file": "ch9_uncertainty_information.pdf",
+      "label": "Uncertainty & information"
+     }
+    ]
+   }
+  },
+  {
+   "id": "ch14",
+   "region": "B2",
+   "label": "Ch. 14",
+   "title": "Design of Incentives",
+   "subtitle": "Designing pre-game",
+   "short": "Incentives",
+   "exam": "E3",
+   "x": 59,
+   "y": 49.5,
+   "fits": "In Ch. 9 the informed party acted to reveal its type; now the uninformed party designs the options that separate types (mechanism design).",
+   "outline": [
+    "Principal, agent and menu",
+    "Example 1: airline pricing",
+    "Example 2: public procurement",
+    "Tying it back to Ch. 9",
+    "Incentivizing effort, and adding risk aversion"
+   ],
+   "links": {
+    "lecture": [
+     {
+      "file": "ch14_design_of_incentives.pdf",
+      "label": "Design of incentives"
+     }
+    ]
+   }
+  },
+  {
+   "id": "ch15",
+   "region": "B2",
+   "label": "Ch. 15",
+   "title": "Auctions",
+   "short": "Auctions",
+   "exam": "E3",
+   "x": 86,
+   "y": 49.5,
+   "fits": "“Auctions are a very powerful way to reveal hidden information”; “almost no math, lots of games.”",
+   "outline": [
+    "Key features",
+    "Formats: sealed-bid and open-outcry; who pays what",
+    "Information and values: objective, private, common",
+    "Optimal bidding strategies",
+    "All-pay auctions",
+    "The revenue equivalence theorem"
+   ],
+   "links": {
+    "lecture": [
+     {
+      "file": "ch15_auctions.pdf",
+      "label": "Auctions"
+     }
+    ]
+   }
+  },
+  {
+   "id": "ch10",
+   "region": "B3",
+   "label": "Ch. 10",
+   "title": "Prisoners’ Dilemma & Cooperation",
+   "subtitle": "Repeated games",
+   "short": "Cooperation",
+   "exam": "E3",
+   "x": 30,
+   "y": 80,
+   "olSide": "right",
+   "fits": "In the prisoners’ dilemma defecting is dominant, yet mutual cooperation makes everyone better off; “this chapter: how do we sustain cooperation?”",
+   "outline": [
+    "What would incentivize players to cooperate?",
+    "Repeated games: terms, and why we discount the future",
+    "Possible strategies",
+    "What makes a strategy successful?",
+    "Connecting the repeated PD to real life",
+    "Subgame-perfect equilibria in supergames"
+   ],
+   "note": "From ECON 212: oligopoly (its Ch. 18)",
+   "links": {
+    "lecture": [
+     {
+      "file": "ch10_prisoners_dilemma_cooperation.pdf",
+      "label": "Prisoners’ dilemma & cooperation"
+     }
+    ]
+   }
+  },
+  {
+   "id": "ch11",
+   "region": "B3",
+   "label": "Ch. 11",
+   "title": "Collective-Action Games",
+   "subtitle": "Aligned games (and why they fail)",
+   "short": "Collective action",
+   "exam": "F",
+   "x": 64,
+   "y": 80,
+   "fits": "Ch. 10 added repeated interactions; here we add more players, starting with public goods and the free-rider problem.",
+   "outline": [
+    "Public goods and free riding",
+    "Three games generalized to many players: prisoners’ dilemma, chicken, assurance",
+    "Congestion and internalizing the externality",
+    "“Help!”: who helps, and the mixed equilibrium",
+    "Assurance and lock-in"
+   ],
+   "note": "From ECON 212: public goods (its Ch. 11)",
+   "links": {
+    "lecture": [
+     {
+      "file": "ch11_collective_action.pdf",
+      "label": "Collective-action games"
+     }
+    ]
+   }
+  },
+  {
+   "id": "ch12",
+   "region": "B3",
+   "label": "Ch. 12",
+   "title": "Evolutionary Games",
+   "short": "Evolutionary",
+   "role": "dashed",
+   "tag": "notes to come",
+   "x": 88,
+   "y": 80,
+   "outline": [],
+   "links": {}
+  },
+  {
+   "id": "special",
+   "region": "B3",
+   "label": "Special Topics",
+   "title": "",
+   "subtitle": "Other topics",
+   "short": "",
+   "exam": "F",
+   "x": 30,
+   "y": 92.5,
+   "noInlineOutline": true,
+   "match": "^Special Topics",
+   "fits": "A current event as practice in model building.",
+   "outline": [
+    "Why we do this: a topic of interest, and new skills",
+    "Chicken played twice, with privately known costs of disaster",
+    "Solving for the cut-offs by rollback and the indifference trick",
+    "What it says: the longer a fight goes, the longer you should expect it to go"
+   ],
+   "links": {
+    "lecture": [
+     {
+      "file": "special_study_us_iran_war.pdf",
+      "label": "Spring 2026 special study"
+     }
+    ]
+   }
+  }
+ ],
+ "spine": [
+  "ch0",
+  "ch2",
+  "ch3",
+  "ch4",
+  "ch6",
+  "ch7",
+  "ch9",
+  "ch14",
+  "ch15",
+  "ch10",
+  "ch11",
+  "special"
+ ],
+ "threads": [
+  {
+   "id": "pd",
+   "label": "Prisoners’ dilemma: defect is dominant, cooperation is better",
+   "color": "#A855C0",
+   "dash": "8 5",
+   "path": [
+    "ch4",
+    "ch10",
+    "ch11"
+   ]
+  },
+  {
+   "id": "chicken",
+   "label": "Chicken, again",
+   "color": "#2A9DB8",
+   "dash": "3 4",
+   "path": [
+    "ch4",
+    "ch9",
+    "ch11",
+    "special"
+   ]
+  },
+  {
+   "id": "rollback",
+   "label": "Rollback vs. Nash: rational at every node, or only on the path?",
+   "color": "#B8860B",
+   "dash": "10 4 2 4",
+   "path": [
+    "ch3",
+    "ch6",
+    "ch10"
+   ]
+  },
+  {
+   "id": "indiff",
+   "label": "The indifference trick: mix until the other side is indifferent",
+   "color": "#D94F8A",
+   "dash": "6 3",
+   "path": [
+    "ch7",
+    "ch9",
+    "ch11",
+    "special"
+   ]
+  },
+  {
+   "id": "hidden",
+   "label": "Hidden information: building markets w/ less info",
+   "color": "#8B5E34",
+   "dash": "2 4",
+   "path": [
+    "ch9",
+    "ch14",
+    "ch15"
+   ]
+  },
+  {
+   "id": "players",
+   "label": "Repeated interactions, then more players",
+   "color": "#0F766E",
+   "dash": "12 4",
+   "path": [
+    "ch10",
+    "ch11"
+   ]
+  }
+ ],
+ "dials": [
+  {
+   "id": "interests",
+   "label": "Players’ interests",
+   "ends": [
+    "Aligned",
+    "Mixed",
+    "Conflicting"
+   ],
+   "baseline": "Conflict + cooperative",
+   "pos": 0.5,
+   "turnedBy": [
+    "ch10",
+    "ch11"
+   ]
+  },
+  {
+   "id": "moves",
+   "label": "Moves",
+   "ends": [
+    "Sequential",
+    "Some of both",
+    "Simultaneous"
+   ],
+   "baseline": "the whole of Box 1",
+   "range": [
+    0,
+    1
+   ],
+   "turnedBy": [
+    "ch3",
+    "ch6",
+    "ch4"
+   ]
+  },
+  {
+   "id": "pregame",
+   "label": "Is there a pre-game?",
+   "ends": [
+    "No",
+    "Yes"
+   ],
+   "baseline": "No pre-game",
+   "pos": 0,
+   "turnedBy": [
+    "ch14"
+   ]
+  },
+  {
+   "id": "uncert",
+   "label": "Uncertainty + information",
+   "ends": [
+    "Less chance, symmetric info",
+    "More chance, asymmetric info"
+   ],
+   "baseline": "No uncertainty",
+   "pos": 0,
+   "turnedBy": [
+    "ch7",
+    "ch9",
+    "ch15",
+    "special"
+   ]
+  },
+  {
+   "id": "times",
+   "label": "How many times do we play?",
+   "ends": [
+    "One time",
+    "Many times"
+   ],
+   "baseline": "One time",
+   "pos": 0,
+   "turnedBy": [
+    "ch10",
+    "special"
+   ]
+  },
+  {
+   "id": "enforce",
+   "label": "Are agreements enforceable?",
+   "ends": [
+    "Noncooperative",
+    "Cooperative"
+   ],
+   "baseline": "Noncooperative",
+   "pos": 0,
+   "turnedBy": []
+  }
+ ]
+}

@@ -1,0 +1,832 @@
+{
+ "_readme": "Data for the ECON 212 course map (econ212/map/course-map.js). Positions are on a 100x100 grid per panel: 'bridge' is the whole picture's left 100 units, 'sellers' is drawn small on the right bank. Links: a chapter shows every material attached in schedule.yml to its class days, plus any file named in its 'links' lists once that file is posted anywhere in schedule.yml. Colors live in course-map.css. Spec: Cave/ECON 212/Course Map/ECON212_Course_Map_Build_Spec.md.",
+ "course": {
+  "id": "econ212",
+  "title": "ECON 212: Principles of Microeconomics",
+  "term": "Spring 2027"
+ },
+ "legend": {
+  "heading": "Start here",
+  "intro": "Here is our outline.",
+  "anomalies": "Has anyone here ever bought a concert ticket? Who pocketed the difference between the list price and the resale price? This course is going to be about answering these anomalies!"
+ },
+ "regions": [
+  {
+   "id": "R1",
+   "n": 1,
+   "label": "Well-functioning markets",
+   "exam": "Exam 1: How Markets Work",
+   "hook": "How do concert-ticket fees work, and who really pays them?",
+   "panel": "bridge",
+   "x": 50,
+   "y": 9.2,
+   "outline": "Investigate in more detail how supply and demand works.",
+   "room": 60
+  },
+  {
+   "id": "R2",
+   "n": 2,
+   "label": "Failed markets",
+   "exam": "Exam 2: When Markets Fail",
+   "hook": "Why are there online waiting rooms for concert tickets?",
+   "panel": "bridge",
+   "x": 50,
+   "y": 71,
+   "outline": "Then look at how markets fail.",
+   "room": 50
+  },
+  {
+   "id": "R3",
+   "n": 3,
+   "label": "Firm behavior and structure, from 1 to ∞",
+   "exam": "Exam 3: Firm Behavior",
+   "hook": "Why do artists keep selling through one ticketing company they dislike?",
+   "panel": "sellers",
+   "x": 30,
+   "y": 5,
+   "outline": "Switch to how the supply side is structured.",
+   "room": 40,
+   "short": "Firm behavior"
+  },
+  {
+   "id": "R4",
+   "n": 4,
+   "label": "Deeper into firm structure and factor markets",
+   "exam": "Final Exam (Chs. 17–20 + cumulative)",
+   "hook": null,
+   "panel": "sellers",
+   "x": 72,
+   "y": 5,
+   "outline": "Dive a bit deeper into market power and prices.",
+   "room": 40,
+   "short": "Factor markets"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "ch0",
+   "region": null,
+   "label": "Ch. 0",
+   "title": "Introduction",
+   "role": "legend",
+   "fits": "Start here: how the course fits together.",
+   "outline": [],
+   "links": {
+    "lecture": [
+     {
+      "file": "ch0_introduction.pdf",
+      "label": "Introduction"
+     }
+    ],
+    "handouts": [
+     {
+      "file": "Sign-My-Door.pdf",
+      "label": "Sign my door"
+     },
+     {
+      "file": "Getting-to-Know-You.pdf",
+      "label": "Getting to know you"
+     }
+    ]
+   },
+   "panel": "bridge",
+   "x": 2,
+   "y": 14,
+   "short": "Introduction",
+   "anchor": "start",
+   "match": "First Day|Course Overview"
+  },
+  {
+   "id": "ch5",
+   "region": "R1",
+   "label": "Ch. 5",
+   "title": "Elasticity",
+   "fits": "Supply and demand's shifters, now with their magnitudes: when demand shifts, does P or Q rise more?",
+   "outline": [
+    "Define elasticity",
+    "The kinds of elasticities",
+    "Elasticity at work on economic problems"
+   ],
+   "links": {
+    "lecture": [
+     {
+      "file": "ch5_elasticity_updated.pdf",
+      "label": "Elasticity"
+     }
+    ],
+    "handouts": [
+     {
+      "file": "Ch05-Elasticity.pdf",
+      "label": "Elasticity handout"
+     },
+     {
+      "file": "Ch05-Elasticity-Ranking-Reference.pdf",
+      "label": "Ranking reference"
+     },
+     {
+      "file": "Ch05-Elasticity-Poem.pdf",
+      "label": "Elasticity poem"
+     },
+     {
+      "file": "Ch05-07-Algebra.pdf",
+      "label": "Algebra handout (Chs. 5–7)"
+     }
+    ]
+   },
+   "panel": "bridge",
+   "x": 28,
+   "y": 34,
+   "short": "Elasticity"
+  },
+  {
+   "id": "ch6",
+   "region": "R1",
+   "label": "Ch. 6",
+   "title": "Government Intervention",
+   "fits": "How government action changes market outcomes, and how that depends on buyers' and sellers' elasticities.",
+   "outline": [
+    "Price controls: ceilings and floors",
+    "Who bears a tax (incidence)"
+   ],
+   "hook": "R1",
+   "links": {
+    "lecture": [
+     {
+      "file": "ch6_government_intervention_updated.pdf",
+      "label": "Government intervention"
+     }
+    ],
+    "handouts": [
+     {
+      "file": "Ch06-Price-Controls.pdf",
+      "label": "Price controls"
+     },
+     {
+      "file": "Ch06-Tax-Incidence.pdf",
+      "label": "Tax incidence"
+     }
+    ]
+   },
+   "panel": "bridge",
+   "x": 38,
+   "y": 34,
+   "short": "Gov't policy"
+  },
+  {
+   "id": "ch7",
+   "region": "R1",
+   "label": "Ch. 7",
+   "title": "Market Efficiency",
+   "role": "keystone",
+   "fits": "Until now equilibrium was taken as given. Should equilibrium be the price, and what does “should” mean?",
+   "outline": [
+    "Consumer surplus",
+    "Producer surplus",
+    "Maximizing total surplus, and is it even the right measure?"
+   ],
+   "links": {
+    "lecture": [
+     {
+      "file": "ch7_market_efficiency_updated.pdf",
+      "label": "Market efficiency"
+     }
+    ],
+    "handouts": [
+     {
+      "file": "Ch07-Surplus.pdf",
+      "label": "Surplus handout"
+     },
+     {
+      "file": "Ch05-07-Algebra.pdf",
+      "label": "Algebra handout (Chs. 5–7)"
+     }
+    ]
+   },
+   "panel": "bridge",
+   "x": 50,
+   "y": 34,
+   "short": "Efficiency"
+  },
+  {
+   "id": "ch8",
+   "region": "R1",
+   "label": "Ch. 8",
+   "title": "Taxation",
+   "role": "car",
+   "exam": "Exam 2",
+   "fits": "Surplus, elasticity and incidence put to work: how taxes change the outcome.",
+   "outline": [
+    "How taxes affect total surplus (it ain't pretty)",
+    "How that depends on elasticities",
+    "How it changes with the size of the tax"
+   ],
+   "links": {
+    "lecture": [
+     {
+      "file": "ch8_taxation.pdf",
+      "label": "Taxation"
+     }
+    ],
+    "handouts": [
+     {
+      "file": "Ch08-Taxation.pdf",
+      "label": "Taxation handout"
+     }
+    ]
+   },
+   "panel": "bridge",
+   "x": 62,
+   "y": 34,
+   "short": "Taxation"
+  },
+  {
+   "id": "ch9",
+   "region": "R1",
+   "label": "Ch. 9",
+   "title": "International Trade",
+   "role": "car",
+   "exam": "Exam 2",
+   "fits": "Open a small market to a much larger one: who wins and who loses?",
+   "outline": [
+    "Exporting and importing",
+    "Winners and losers",
+    "Tariffs and deadweight loss",
+    "For and against trade"
+   ],
+   "links": {
+    "lecture": [
+     {
+      "file": "ch9_international_trade.pdf",
+      "label": "International trade"
+     }
+    ],
+    "handouts": [
+     {
+      "file": "Ch09-Trade.pdf",
+      "label": "Trade handout"
+     }
+    ]
+   },
+   "outbound": [
+    "macro"
+   ],
+   "panel": "bridge",
+   "x": 72,
+   "y": 34,
+   "short": "Trade"
+  },
+  {
+   "id": "ch10",
+   "region": "R2",
+   "label": "Ch. 10",
+   "title": "Externalities",
+   "fits": "Our first true market failure, as foretold in Ch. 7: social cost differs from private cost.",
+   "outline": [
+    "How markets fail to price externalities",
+    "Government's tools: command-and-control and market-based",
+    "How private people solve the problem, or don't"
+   ],
+   "links": {
+    "lecture": [
+     {
+      "file": "ch10_externalities.pdf",
+      "label": "Externalities"
+     }
+    ],
+    "handouts": [
+     {
+      "file": "Ch10-Externalities.pdf",
+      "label": "Externalities handout"
+     },
+     {
+      "file": "Ch10-Externality-Sorting.pdf",
+      "label": "Externality sorting"
+     }
+    ]
+   },
+   "panel": "bridge",
+   "x": 36,
+   "y": 84,
+   "short": "Externalities"
+  },
+  {
+   "id": "ch11",
+   "region": "R2",
+   "label": "Ch. 11",
+   "title": "Public Goods & Common Resources",
+   "fits": "Externalities in two special settings, sorted by a 2×2 of goods: excludable? rival?",
+   "outline": [
+    "Public goods: examples, simulation, when to provide",
+    "Common resources: examples, simulation, how to protect"
+   ],
+   "links": {
+    "lecture": [
+     {
+      "file": "ch11_public_goods.pdf",
+      "label": "Public goods"
+     }
+    ],
+    "handouts": [
+     {
+      "file": "Ch11-Goods-Sorting.pdf",
+      "label": "Goods sorting"
+     }
+    ]
+   },
+   "outbound": [
+    "econ395"
+   ],
+   "panel": "bridge",
+   "x": 50,
+   "y": 84,
+   "short": "Public goods"
+  },
+  {
+   "id": "ch12",
+   "region": "R2",
+   "label": "Ch. 12",
+   "title": "Adverse Selection",
+   "subtitle": "the market for lemons",
+   "fits": "When one side of a trade knows more than the other, the market can unravel: information is power.",
+   "outline": [
+    "Asymmetric information vs. a mere lack of information",
+    "Adverse selection: the market for lemons"
+   ],
+   "links": {
+    "lecture": [
+     {
+      "file": "ch12_asymmetric_information.pdf",
+      "label": "Adverse selection"
+     }
+    ],
+    "handouts": []
+   },
+   "panel": "bridge",
+   "x": 64,
+   "y": 84,
+   "short": "Adverse selection",
+   "match": "Lemons|Adverse Selection|Asymmetric"
+  },
+  {
+   "id": "ch14",
+   "region": "R3",
+   "label": "Ch. 14",
+   "title": "Costs of Production",
+   "role": "foundation",
+   "fits": "Markets are done; turn to the participants. Buyers are left to ECON 312, so: sellers, and their costs first.",
+   "outline": [
+    "Explicit vs. implicit (opportunity) costs",
+    "Profit = total revenue − total cost",
+    "The cost definitions"
+   ],
+   "links": {
+    "lecture": [
+     {
+      "file": "ch14_costs_of_production.pdf",
+      "label": "Costs of production"
+     }
+    ],
+    "handouts": [
+     {
+      "file": "Ch14-Costs.pdf",
+      "label": "Costs handout"
+     },
+     {
+      "file": "Ch14-Cost-Table.pdf",
+      "label": "Cost table"
+     },
+     {
+      "file": "Ch14-Prod-to-Cost.pdf",
+      "label": "Production to cost"
+     }
+    ]
+   },
+   "outbound": [
+    "econ312"
+   ],
+   "panel": "sellers",
+   "x": 50,
+   "y": 55,
+   "short": "Costs",
+   "olSide": "right"
+  },
+  {
+   "id": "ch15",
+   "region": "R3",
+   "label": "Ch. 15",
+   "title": "Competitive Markets",
+   "glyph": "∞",
+   "fits": "Put the firm into a competitive environment: price takers, with free entry and exit.",
+   "outline": [
+    "How firms maximize profit",
+    "Negative profit: do I stay or do I go now?",
+    "The long run, which gives the supply curve"
+   ],
+   "links": {
+    "lecture": [
+     {
+      "file": "ch15_competitive_markets.pdf",
+      "label": "Competitive markets"
+     }
+    ],
+    "handouts": [
+     {
+      "file": "Ch15-Cost-Curves-2Page.pdf",
+      "label": "Cost curves"
+     },
+     {
+      "file": "Ch15-Profit-Max.pdf",
+      "label": "Profit maximization"
+     },
+     {
+      "file": "Ch15-Profit-Max-From-Graphs.pdf",
+      "label": "Profit max from graphs"
+     },
+     {
+      "file": "Ch15-Cost-Curves-Projector.pdf",
+      "label": "Cost curves (projector)"
+     }
+    ]
+   },
+   "panel": "sellers",
+   "x": 14,
+   "y": 35,
+   "short": "Competition"
+  },
+  {
+   "id": "ch16",
+   "region": "R3",
+   "label": "Ch. 16",
+   "title": "Monopoly",
+   "glyph": "1",
+   "fits": "Flip the model: one firm, no close substitutes, sheltered from competition, with marginal revenue unhinged.",
+   "outline": [
+    "Where monopolies come from",
+    "How a monopolist maximizes profit",
+    "Why this causes deadweight loss (it's back!)",
+    "Price discrimination",
+    "What we can do about it"
+   ],
+   "hook": "R3",
+   "links": {
+    "lecture": [
+     {
+      "file": "ch16_monopoly.pdf",
+      "label": "Monopoly"
+     }
+    ],
+    "handouts": [
+     {
+      "file": "Ch16-Monopoly.pdf",
+      "label": "Monopoly handout"
+     },
+     {
+      "file": "Ch16-Price-Discrimination-Sorting.pdf",
+      "label": "Price discrimination sorting"
+     }
+    ]
+   },
+   "panel": "sellers",
+   "x": 36,
+   "y": 35,
+   "short": "Monopoly"
+  },
+  {
+   "id": "ch17",
+   "region": "R4",
+   "label": "Ch. 17",
+   "title": "Monopolistic Competition",
+   "glyph": "∞1",
+   "fits": "Blend the two extremes: many firms selling differentiated products, and advertising appears.",
+   "outline": [
+    "What it is",
+    "The firm from short run to long run",
+    "Comparing market structures",
+    "Advertising"
+   ],
+   "links": {
+    "lecture": [
+     {
+      "file": "ch17_monopolistic_competition.pdf",
+      "label": "Monopolistic competition"
+     }
+    ],
+    "handouts": []
+   },
+   "panel": "sellers",
+   "x": 62,
+   "y": 35,
+   "short": "Monopolistic comp."
+  },
+  {
+   "id": "ch18",
+   "region": "R4",
+   "label": "Ch. 18",
+   "title": "Oligopoly",
+   "glyph": "2",
+   "fits": "A few firms selling identical goods; one firm's quantity moves the others' demand, so strategy matters.",
+   "outline": [
+    "What oligopoly is",
+    "A duopoly example: GRR–O'Hare flights",
+    "Short run: writing and solving the game",
+    "Long run: repeated interaction",
+    "Government policy (antitrust)"
+   ],
+   "links": {
+    "lecture": [
+     {
+      "file": "ch18_oligopoly.pdf",
+      "label": "Oligopoly"
+     }
+    ],
+    "handouts": [
+     {
+      "file": "Ch18-Oligopoly.pdf",
+      "label": "Oligopoly handout"
+     },
+     {
+      "file": "Ch18-Nash-Examples.pdf",
+      "label": "Nash examples"
+     }
+    ]
+   },
+   "outbound": [
+    "econ395"
+   ],
+   "panel": "sellers",
+   "x": 84,
+   "y": 35,
+   "short": "Oligopoly"
+  },
+  {
+   "id": "ch19",
+   "region": "R4",
+   "label": "Ch. 19",
+   "title": "Factor Markets",
+   "role": "factor",
+   "tag": "→ Factors of production",
+   "fits": "The last problem firms face: how to produce. Wages equal the marginal value of the worker.",
+   "outline": [
+    "Derived demand",
+    "Demand for labor",
+    "Shifters of labor demand",
+    "Supply of labor and equilibrium",
+    "Land and capital"
+   ],
+   "links": {
+    "lecture": [
+     {
+      "file": "ch19_factor_markets.pdf",
+      "label": "Factor markets"
+     }
+    ],
+    "handouts": [
+     {
+      "file": "Ch19-Labor-Shifter-Sorting.pdf",
+      "label": "Labor shifter sorting"
+     },
+     {
+      "file": "Ch19-Pizza-Projector.pdf",
+      "label": "Pizza (projector)"
+     }
+    ]
+   },
+   "panel": "sellers",
+   "x": 50,
+   "y": 70,
+   "short": "Factor markets",
+   "olSide": "left"
+  },
+  {
+   "id": "ch20",
+   "region": "R4",
+   "label": "Ch. 20",
+   "title": "Labor Markets",
+   "role": "factor",
+   "tag": "↳ labor",
+   "fits": "Why pay differs across people.",
+   "outline": [
+    "Why pay differs",
+    "Human capital",
+    "Compensating differentials",
+    "Discrimination"
+   ],
+   "links": {
+    "lecture": [],
+    "handouts": []
+   },
+   "panel": "sellers",
+   "x": 60,
+   "y": 82,
+   "short": "Labor markets"
+  }
+ ],
+ "outbound": [
+  {
+   "id": "econ312",
+   "label": "ECON 312",
+   "why": "Consumers in depth",
+   "href": null
+  },
+  {
+   "id": "econ395",
+   "label": "ECON 395: Game Theory",
+   "why": "Taught each spring",
+   "href": "../econ395/"
+  },
+  {
+   "id": "macro",
+   "label": "Principles of Macro",
+   "why": "Opportunity cost and trade",
+   "href": null
+  }
+ ],
+ "spine": [
+  "ch0",
+  "ch5",
+  "ch6",
+  "ch7",
+  "ch8",
+  "ch9",
+  "ch10",
+  "ch11",
+  "ch12",
+  "ch14",
+  "ch15",
+  "ch16",
+  "ch17",
+  "ch18",
+  "ch19",
+  "ch20"
+ ],
+ "exams": [
+  {
+   "id": "exam1",
+   "label": "Exam 1",
+   "match": "^Exam 1",
+   "covers": "Chs. 5–7",
+   "panel": "bridge",
+   "x": 58.5,
+   "y": 40.5,
+   "anchor": "start"
+  },
+  {
+   "id": "exam2",
+   "label": "Exam 2",
+   "match": "^Exam 2",
+   "covers": "Chs. 8–12",
+   "panel": "bridge",
+   "x": 74,
+   "y": 62,
+   "anchor": "end"
+  },
+  {
+   "id": "exam3",
+   "label": "Exam 3",
+   "match": "^Exam 3",
+   "covers": "Chs. 14–16",
+   "panel": "sellers",
+   "x": 49,
+   "y": 22
+  },
+  {
+   "id": "final",
+   "label": "Final",
+   "match": "^Final",
+   "covers": "Chs. 17–20 + cumulative",
+   "panel": "sellers",
+   "x": 70,
+   "y": 84,
+   "anchor": "start"
+  }
+ ],
+ "threads": [
+  {
+   "id": "elasticity",
+   "label": "Elasticity: how much, not just which way",
+   "color": "#A855C0",
+   "dash": "8 5",
+   "path": [
+    "ch5",
+    "ch6",
+    "ch8"
+   ]
+  },
+  {
+   "id": "dwl",
+   "label": "Surplus and deadweight loss: who gains, who loses, what is lost",
+   "color": "#1F9BB8",
+   "dash": "8 5",
+   "path": [
+    "ch7",
+    "ch8",
+    "ch9",
+    "ch10",
+    "ch16"
+   ]
+  },
+  {
+   "id": "foretells",
+   "label": "Ch. 7 foretells failure: should equilibrium be the price?",
+   "color": "#B39A00",
+   "dash": "8 5",
+   "path": [
+    "ch7",
+    "ch10"
+   ]
+  },
+  {
+   "id": "policy",
+   "label": "Government policy: ceilings, taxes, tariffs, permits, antitrust",
+   "color": "#A855C0",
+   "dash": "2 5",
+   "path": [
+    "ch6",
+    "ch8",
+    "ch9",
+    "ch10",
+    "ch16",
+    "ch18"
+   ]
+  },
+  {
+   "id": "costs",
+   "label": "Costs underneath everything: costs first, specifics later",
+   "color": "#1F9BB8",
+   "dash": "2 5",
+   "fan": "ch14",
+   "path": [
+    "ch15",
+    "ch16",
+    "ch17",
+    "ch18",
+    "ch19"
+   ]
+  },
+  {
+   "id": "nfirms",
+   "label": "Number of firms: from 1 to ∞",
+   "color": "#B39A00",
+   "dash": "2 5",
+   "path": [
+    "ch15",
+    "ch16",
+    "ch17",
+    "ch18"
+   ]
+  },
+  {
+   "id": "games",
+   "label": "Games: free riding is a prisoner's dilemma",
+   "color": "#A855C0",
+   "dash": "14 4 2 4",
+   "path": [
+    "ch11",
+    "ch18"
+   ]
+  },
+  {
+   "id": "oppcost",
+   "label": "Opportunity cost: implicit costs are opportunity costs",
+   "color": "#1F9BB8",
+   "dash": "14 4 2 4",
+   "path": [
+    "ch9",
+    "ch14"
+   ]
+  },
+  {
+   "id": "sdagain",
+   "label": "Supply and demand, again: factor markets are S&D with derived demand",
+   "color": "#B39A00",
+   "dash": "14 4 2 4",
+   "path": [
+    "ch5",
+    "ch19"
+   ]
+  }
+ ],
+ "structures": [
+  {
+   "name": "Perfect competition",
+   "firms": "many",
+   "goods": "identical"
+  },
+  {
+   "name": "Monopoly",
+   "firms": "one",
+   "goods": "unique"
+  },
+  {
+   "name": "Monopolistic competition",
+   "firms": "many",
+   "goods": "differentiated"
+  },
+  {
+   "name": "Oligopoly",
+   "firms": "a few",
+   "goods": "identical"
+  }
+ ],
+ "buyersNote": "Consumers in depth: ECON 312"
+}

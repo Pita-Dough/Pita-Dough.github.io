@@ -1,28 +1,26 @@
 ---
 title: "Peter Doe"
-subtitle: "Assistant Professor of Economics<br>Hope College"
-image: images/self_picture_hope.jpg
-image-alt: "Portrait of Peter Doe"
-about:
-  template: trestles
-  image-shape: rounded
-  image-width: 11em
-  links:
-    - icon: mortarboard-fill
-      text: Google Scholar
-      href: https://scholar.google.com/citations?user=j0WhL6kAAAAJ&hl=en&oi=sra
-    - icon: file-earmark-person
-      text: CV
-      href: files/CV-Doe.pdf
-    - icon: calendar-check
-      text: Book a meeting
-      href: "#book"
-    - icon: envelope
-      text: Email
-      href: mailto:hello@peterdoe.com
+subtitle: "Assistant Professor of Economics, Hope College"
+page-layout: custom
 ---
 
-## About Me
+<!-- About page, rebuilt 2026-12-09 on the course pages' grid (.course-shell): portrait | content | links, so the content
+     column is the same 720px as every other page. Replaces Quarto's `about: trestles` template (440px column). -->
+
+::: {.course-shell .about-shell}
+
+::: {.course-fig .course-fig-l .about-portrait}
+```{=html}
+<img src="images/self_picture_hope.jpg" alt="Portrait of Peter Doe">
+```
+:::
+
+::: {.course-main}
+
+<h1 class="course-title">Peter Doe</h1>
+<p class="course-subtitle">Assistant Professor of Economics, Hope College</p>
+
+## About Me {#about}
 
 Hello, I am an Assistant Professor of Economics at Hope College.
 
@@ -36,3 +34,16 @@ This semester I teach [ECON 212: Principles of Microeconomics](econ212/index.qmd
 Pick any open slot below; a calendar invitation will follow by email.
 
 {{< include _includes/booking.md >}}
+
+:::
+
+::: {.course-fig .course-fig-r .about-links}
+```{=html}
+<a class="about-link" href="https://scholar.google.com/citations?user=j0WhL6kAAAAJ&amp;hl=en&amp;oi=sra"><i class="bi bi-mortarboard-fill"></i> Google Scholar</a>
+<a class="about-link" href="files/CV-Doe.pdf"><i class="bi bi-file-earmark-person"></i> CV</a>
+<a class="about-link" href="#book"><i class="bi bi-calendar-check"></i> Book a meeting</a>
+<a class="about-link" href="mailto:hello@peterdoe.com"><i class="bi bi-envelope"></i> Email</a>
+```
+:::
+
+:::

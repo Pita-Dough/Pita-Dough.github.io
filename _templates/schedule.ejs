@@ -1,4 +1,5 @@
 ```{=html}
+<% const tp = (typeof templateParams !== 'undefined' && templateParams) || {}; %>
 <div class="sched-wrap">
 <table class="sched">
 <thead><tr><th class="sched-date">Date</th><th>Topic</th><th>Materials</th><th>Notes &amp; due</th></tr></thead>
@@ -9,14 +10,14 @@
 <tr class="sched-row sched-<%= r.type %>" data-iso="<%= r.iso %>">
 <td class="sched-date"><%= r.day %></td>
 <td class="sched-topic"><%= r.topic %></td>
-<td class="sched-mat"><% if (r.materials) { for (const m of r.materials) { %><a href="<%- m.href %>"><%= m.label %></a><% } } %></td>
-<td class="sched-notes"><% if (r.notes) { %><span><%= r.notes %></span><% } %><% if (r.submit) { %><a class="submit-chip" href="<%- templateParams.moodle %>">Submit on Moodle ↗</a><% } %></td>
+<td class="sched-mat"><% for (const m of (r.materials || [])) { if (m.kind === 'course-docs' || m.kind === 'templates') continue; %><span class="sched-m"><a href="<%- m.href %>"><%= m.label %></a><% for (const a of (m.alt || [])) { %><a class="mat-key" href="<%- a.href %>"><%= a.label %></a><% } %></span><% } %></td>
+<td class="sched-notes"><% if (r.notes) { %><span><%= r.notes %></span><% } %><% if (r.submit) { %><span class="submit-chip">Submit on Moodle</span><% } %></td>
 </tr>
 <% } %>
 </tbody>
 </table>
 </div>
-<script>
+<% if (tp.static !== 'true') { %><script>
 (function () {
   const d = new Date(), p = n => String(n).padStart(2, '0');
   const today = d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate());
@@ -27,4 +28,5 @@
   });
 })();
 </script>
+<% } %>
 ```

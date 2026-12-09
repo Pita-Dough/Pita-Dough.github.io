@@ -1,0 +1,255 @@
+%% ============================================================
+%%  hopeBase.sty  —  Hope College Shared Foundation
+%% ============================================================
+%%  The single source of truth for every Hope College document
+%%  style.  Fonts, page geometry, the brand palette, the common
+%%  course-document look (ruled section heads, \entry, keybox,
+%%  \tableblock, the running-head page style) and the shared
+%%  metadata all live HERE, so a change made in this one file
+%%  propagates to syllabi, lecture notes, and problem sets alike.
+%%
+%%  Dependency graph (a clean star):
+%%
+%%                     hopeBase.sty
+%%                    /     |      \
+%%       hopeSyllabus   hopeStandard   hopeHW
+%%
+%%  You never load this file directly in a document.  Load one of
+%%  the three presentation styles above; each \RequirePackage's
+%%  this foundation first, then adds only its own distinctive
+%%  title block.
+%%
+%%  What lives here:
+%%    * fonts (kpfonts, with charter+mathpazo fallback), fontenc,
+%%      microtype
+%%    * page geometry (0.75in margins, room for a running head)
+%%    * the four brand colors (survive B/W printing)
+%%    * math + tables + lists + boxes layer:
+%%      amsmath, booktabs/array/tabularx/longtable, enumitem,
+%%      multicol, etoolbox/xparse, xcolor[dvipsnames],
+%%      fancyhdr/lastpage, titlesec, ulem, tcolorbox[breakable,skins]
+%%    * shared metadata: \course, \coursetitle, \semester, \subtitle
+%%    * the common course-document look: ruled \section heads,
+%%      the \entry hanging-indent item, the keybox callout, the
+%%      \tableblock / \schedulehead helpers, and the "hopesyl"
+%%      running-head page style
+%%
+%%  What does NOT live here (left to each child, on purpose):
+%%    * hyperref — always loaded LAST, inside each child style
+%%    * \maketitle — each child owns its title block
+%%    * child-only packages (e.g. listings for hopeHW) and
+%%      child-only metadata (e.g. \name, \due for homework)
+%%    * \linespread beyond a neutral default (children retune)
+%%
+%%  Brand colors from Hope College Public Affairs & Marketing.
+%% ============================================================
+
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{hopeBase}[2026/08/17 v2.1 Hope College shared foundation]
+
+%% ------------------------------------------------------------
+%%  1. Fonts, spacing, page
+%% ------------------------------------------------------------
+\RequirePackage[T1]{fontenc}
+\IfFileExists{kpfonts.sty}
+{\RequirePackage{kpfonts}}                          % text + math, one package
+{\RequirePackage{charter}\RequirePackage{mathpazo}} % graceful fallback
+\RequirePackage{microtype}
+\RequirePackage[top=0.75in, bottom=0.75in, left=0.75in, right=0.75in,
+headheight=15pt, headsep=12pt, includehead]{geometry}
+\RequirePackage{parskip}                              % space between paras, no indent
+
+% A neutral default; each child retunes to taste
+%   (syllabus 1.25, standard 1.25, homework 1.12).
+\linespread{1.15}
+
+%% ------------------------------------------------------------
+%%  2. Workhorse packages (shared by all three children)
+%% ------------------------------------------------------------
+\RequirePackage{amsmath}
+\RequirePackage{booktabs,array,tabularx,longtable}
+\RequirePackage{enumitem}
+\RequirePackage{multicol}
+\RequirePackage{etoolbox,xparse}
+\RequirePackage[dvipsnames]{xcolor}
+\RequirePackage{fancyhdr,lastpage}
+\RequirePackage{titlesec}
+\RequirePackage[normalem]{ulem}
+\RequirePackage[breakable,skins]{tcolorbox}           % keybox (here) + answer (hw)
+
+%% ------------------------------------------------------------
+%%  3. Palette (chosen to survive B/W printing)
+%% ------------------------------------------------------------
+\definecolor{HopeBlue}{HTML}{002244}   % PMS 289 — prints near-black
+\definecolor{HopeOrange}{HTML}{F46A1F} % PMS 166 — one accent rule only
+\definecolor{InkGray}{HTML}{555555}
+\definecolor{PaperGray}{HTML}{F2F2F2}
+
+%% ------------------------------------------------------------
+%%  4. Shared metadata
+%% ------------------------------------------------------------
+%%  Every course document names a course, and most carry a title,
+%%  semester, and optional subtitle.  These live here so both the
+%%  syllabus grid and the standard banner can read them.  Purely
+%%  logistical fields (instructor, email, office, room, meetings,
+%%  credits) belong only to the syllabus and are defined there.
+\newcommand{\course}[1]{\gdef\hope@course{#1}}          % "ECON 312"
+\newcommand{\coursetitle}[1]{\gdef\hope@ctitle{#1}}     % "Intermediate Microeconomics"
+\newcommand{\semester}[1]{\gdef\hope@semester{#1}}      % "Fall 2026"
+\newcommand{\subtitle}[1]{\gdef\hope@subtitle{#1}}      % "Lecture Notes ..." / "Policy Sheet"
+
+\gdef\hope@course{}
+\gdef\hope@ctitle{}
+\gdef\hope@semester{}
+\gdef\hope@subtitle{}
+
+% monospaced font for emails / handles / filenames
+\newcommand{\emailfont}[1]{{\ttfamily #1}}
+
+%% ------------------------------------------------------------
+%%  5. Section headings — blue, ruled, skimmable
+%% ------------------------------------------------------------
+%%  Course docs use \section*{...} throughout (unnumbered).  We
+%%  make the starred form the branded one so existing files work.
+\titleformat{name=\section,numberless}
+{\large\bfseries\color{HopeBlue}}{}{0pt}{}
+[\vspace{-0.35em}{\color{HopeBlue}\titlerule[0.5pt]}]
+\titlespacing*{\section}{0pt}{1.4em plus 0.4em}{0.5em}
+
+% subsection, if ever needed
+\titleformat{name=\subsection,numberless}
+{\normalsize\bfseries\color{HopeBlue}}{}{0pt}{}
+\titlespacing*{\subsection}{0pt}{0.9em}{0.3em}
+
+%% ------------------------------------------------------------
+%%  6. \entry{Label}{Body} — hanging-indent labelled item
+%% ------------------------------------------------------------
+%%  Bold blue label, body text hangs to a clean left margin.
+%%  Second arg is long-form (may contain paragraphs, lists, tables).
+\newlength{\hope@indent}
+\setlength{\hope@indent}{2.6em}
+\NewDocumentCommand{\entry}{m +m}{%
+	\par\addvspace{0.5em}%
+	\begingroup
+	\setlength{\leftmargini}{\hope@indent}%
+	\begin{list}{}{%
+			\setlength{\leftmargin}{\hope@indent}%
+			\setlength{\labelwidth}{\hope@indent}%
+			\setlength{\labelsep}{0pt}%
+			\setlength{\itemsep}{0pt}%
+			\setlength{\topsep}{0pt}%
+			\setlength{\parsep}{\smallskipamount}%
+		}%
+		\item[{\bfseries\color{HopeBlue}#1}\hspace{0.6em}]#2%
+	\end{list}%
+	\endgroup
+}
+% backward-compatible alias, in case old sources say \syllabusitem
+\let\syllabusitem\entry
+
+%% ------------------------------------------------------------
+%%  7. Running-head page style
+%% ------------------------------------------------------------
+%%  "hopesyl" prints semester (left) and course --- title (right),
+%%  with a page-of-total footer.  Shared by the syllabus and the
+%%  standard document banner.  (Homework installs its own pair.)
+\fancypagestyle{hopesyl}{%
+	\fancyhf{}%
+	\renewcommand{\headrulewidth}{0.4pt}%
+	\renewcommand{\headrule}{{\color{HopeBlue}\hrule height 0.4pt width \headwidth}}%
+	\fancyhead[L]{\footnotesize\color{InkGray}\hope@semester}%
+	\fancyhead[R]{\footnotesize\color{InkGray}%
+		\ifdefempty{\hope@course}%
+		{\hope@subtitle}% no course number: show the sheet's subtitle
+		{\hope@course\ifdefempty{\hope@ctitle}{}{\;---\;\hope@ctitle}}}%
+	\fancyfoot[R]{\footnotesize\color{InkGray}Page \thepage\ of \pageref*{LastPage}}%
+}
+\pagestyle{hopesyl}
+
+%% ------------------------------------------------------------
+%%  8. \tableblock + \schedulehead — table helpers
+%% ------------------------------------------------------------
+%%  \begin{tableblock} ... \end{tableblock} centers a tabular and
+%%  gives it vertical breathing room.
+\newenvironment{tableblock}
+{\par\addvspace{0.6em}\begin{center}\renewcommand{\arraystretch}{1.3}}
+	{\end{center}\addvspace{0.4em}}
+
+% A branded longtable header pair for tentative schedules.
+% Usage: give column spec, then \schedulehead{col1 & col2 & ...}
+\newcommand{\schedulehead}[1]{%
+	\toprule #1 \\ \midrule \endfirsthead
+	\multicolumn{1}{@{}l}{\footnotesize\itshape\color{InkGray}(continued)}\\[2pt]
+	\toprule #1 \\ \midrule \endhead
+	\bottomrule \endfoot}
+
+%% ------------------------------------------------------------
+%%  9. keybox — the one callout every doc type shares
+%% ------------------------------------------------------------
+\newtcolorbox{keybox}[1][]{%
+	enhanced, breakable,
+	colback   = PaperGray,
+	colframe  = HopeBlue,
+	boxrule   = 0pt, leftrule = 3pt, arc = 1pt,
+	left = 9pt, right = 9pt, top = 7pt, bottom = 7pt,
+	before skip = 0.8em, after skip = 1em,
+	fonttitle = \bfseries\color{White},
+	coltitle  = White,
+	#1}
+
+%% ------------------------------------------------------------
+%% 10. Small conveniences (shared)
+%% ------------------------------------------------------------
+\newcommand{\blankline}[1][6cm]{\underline{\hspace{#1}}}  % fill-in line
+\newcommand{\link}[2]{\href{#1}{\underline{#2}}}          % underlined hyperlink (legible in B/W)
+\providecommand{\say}[1]{``#1''}                          % curly-quote wrapper
+
+%% ------------------------------------------------------------
+%% 11. \hopeqr / \hopeqrside — QR codes (calendar links, forms,
+%%     Moodle pages)
+%% ------------------------------------------------------------
+%%  Pure TikZ under the hood (the `qrcode` CTAN package) --- no
+%%  external image files, no network access needed at compile
+%%  time, and it stays crisp at any size.
+%%
+%%  \hopeqr — bare code, drops inline anywhere:
+%%    \hopeqr{https://...}                        default size
+%%    \hopeqr[height=1.5cm]{https://...}           override any qrcode key
+%%    \hopeqr{https://...}[Scan to book]           small InkGray caption underneath
+%%  Renders as a small self-contained minipage.
+%%
+%%  \hopeqrside — QR code to the RIGHT of a block of text, top-
+%%  aligned, text confined to the remaining width (NOT a true
+%%  wrap: `wrapfigure` conflicts with the list-based \entry body,
+%%  so this uses two top-aligned minipages side by side instead --
+%%  reliable inside \entry, unlike wrapfigure):
+%%    \hopeqrside{body text}{https://...}[Scan to book]
+%%  Use this for an \entry whose body should sit next to a QR
+%%  code (e.g. an Office Hours item linking a booking calendar).
+\RequirePackage{qrcode}
+\qrset{height=2cm, level=M}
+\NewDocumentCommand{\hopeqr}{O{} m O{}}{%
+	\begin{minipage}{2.3cm}\centering
+		\qrcode[#1]{#2}\par
+		\ifstrempty{#3}{}{\vspace{2pt}{\footnotesize\color{InkGray}#3\par}}%
+	\end{minipage}%
+}
+\NewDocumentCommand{\hopeqrside}{m m O{}}{%
+	\noindent\begin{minipage}[t]{\dimexpr\linewidth-3.8cm\relax}
+		#1
+	\end{minipage}%
+	\hfill
+	\begin{minipage}[t]{2.3cm}\centering
+		\qrcode{#2}\par
+		\ifstrempty{#3}{}{\vspace{2pt}{\footnotesize\itshape\color{InkGray}#3\par}}%
+	\end{minipage}%
+}
+
+% enumerate/itemize defaults: tighter, no orphan gaps
+\setlist[itemize]{leftmargin=1.6em, topsep=0.2em, itemsep=0.15em}
+\setlist[enumerate]{leftmargin=1.9em, topsep=0.2em, itemsep=0.2em}
+
+\endinput
+%% ============================================================
+%%  END OF hopeBase.sty
+%% ============================================================

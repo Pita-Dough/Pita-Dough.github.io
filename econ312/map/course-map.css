@@ -1,0 +1,287 @@
+/* Course map (econ312/map/course-map.js). Palette from the ECON 312 spec, by the pen code of Peter's Ch. 0 drawing:
+   Hope blue (prints near-black) = buyers (questions 1, 2) and the bridge; NoteBlue = sellers (3); NoteRed = price (4, 5)
+   and the deck label; grays for the two-way arrow. Hope orange is the single accent. A lighter set for the dark theme. */
+
+.cmap {
+  --cm-ink: #000d12;
+  --cm-muted: #555555;
+  --cm-terrain: #909090;
+  --cm-ground: #efe7d8;
+  --cm-stage: #fffdf8;
+  --cm-card: #ffffff;
+  --cm-line: #e6d8bd;
+  --cm-accent: #F46A1F;
+  --cm-R0: #555555;
+  --cm-R1: #002244;
+  --cm-R2: #002244;
+  --cm-R3: #304AE0;
+  --cm-R4: #C23132;
+  --cm-R5: #C23132;
+  --cm-red: #C23132;
+  --cm-blue: #304AE0;
+  --cm-mag: #A855C0;
+  --cm-grn: #3F7F2C;
+  position: relative;
+  margin: 0.5rem 0 1.5rem;
+  font-size: 0.95rem;
+}
+body.quarto-dark .cmap {
+  --cm-ink: #e4e6eb;
+  --cm-muted: #a3a8b3;
+  --cm-terrain: #8a8f99;
+  --cm-ground: #23262d;
+  --cm-stage: #181b21;
+  --cm-card: #1d2027;
+  --cm-line: #2c3038;
+  --cm-R0: #a3a8b3;
+  --cm-R1: #9dbbe3;
+  --cm-R2: #9dbbe3;
+  --cm-R3: #8f9fff;
+  --cm-R4: #ff7b6b;
+  --cm-R5: #ff7b6b;
+  --cm-red: #ff7b6b;
+  --cm-blue: #8f9fff;
+  --cm-mag: #d59be3;
+  --cm-grn: #91DA71;
+}
+.cmap .cm-t-R0 { --c: var(--cm-R0); }
+.cmap .cm-t-R1, .cmap .cm-f-R1 { --c: var(--cm-R1); }
+.cmap .cm-t-R2, .cmap .cm-f-R2 { --c: var(--cm-R2); }
+.cmap .cm-t-R3, .cmap .cm-f-R3 { --c: var(--cm-R3); }
+.cmap .cm-t-R4, .cmap .cm-f-R4 { --c: var(--cm-R4); }
+.cmap .cm-t-R5, .cmap .cm-f-R5 { --c: var(--cm-R5); }
+
+/* ---- toolbar ---- */
+.cmap .cm-bar { display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; align-items: center; justify-content: space-between; margin-bottom: 0.4rem; }
+.cmap .cm-views { display: flex; flex-wrap: wrap; gap: 0.3rem; }
+.cmap .cm-bar button {
+  font: inherit; font-size: 0.82rem; line-height: 1.2; padding: 0.25rem 0.65rem; border-radius: 999px;
+  border: 1px solid var(--cm-line); background: var(--cm-card); color: var(--cm-ink); cursor: pointer;
+}
+.cmap .cm-bar button:hover { border-color: var(--cm-accent); }
+.cmap .cm-bar button.is-on { background: var(--cm-ink); color: var(--cm-stage); border-color: var(--cm-ink); }
+.cmap .cm-bar button.cm-go { font-weight: 600; }
+.cmap .cm-tools { display: flex; gap: 0.8rem; align-items: center; font-size: 0.82rem; }
+.cmap .cm-toggle { display: inline-flex; gap: 0.35rem; align-items: center; margin: 0; cursor: pointer; }
+.cmap :focus-visible { outline: 2px solid var(--cm-accent); outline-offset: 2px; }
+
+/* ---- stage ---- */
+.cmap .cm-stage { position: relative; border: 1px solid var(--cm-line); border-radius: 10px; overflow: hidden; background: var(--cm-stage); }
+.cmap .cm-svg { display: block; width: 100%; height: 100%; user-select: none; -webkit-user-select: none; }
+.cmap .cm-svg text { fill: var(--cm-ink); }
+.cmap .cm-bg { fill: transparent; }
+
+/* terrain */
+.cmap .cm-ground { fill: var(--cm-ground); stroke: var(--cm-terrain); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.cmap .cm-tick, .cmap .cm-tower, .cmap .cm-cable, .cmap .cm-hanger, .cmap .cm-deck, .cmap .cm-wreck,
+.cmap .cm-wave, .cmap .cm-divider, .cmap .cm-strip-arrow { fill: none; vector-effect: non-scaling-stroke; stroke-linecap: round; }
+.cmap .cm-tick { stroke: var(--cm-terrain); stroke-width: 1; }
+.cmap .cm-tower { stroke: var(--cm-R1); stroke-width: 2.4; }
+.cmap .cm-cable { stroke: var(--cm-R1); stroke-width: 2.2; }
+.cmap .cm-hanger { stroke: var(--cm-R1); stroke-width: 1; opacity: 0.55; }
+.cmap .cm-deck { stroke: var(--cm-R1); stroke-width: 2.4; }
+.cmap .cm-wreck { stroke: var(--cm-R2); stroke-width: 2; opacity: 0.45; }
+.cmap .cm-wave { stroke: var(--cm-terrain); stroke-width: 3; }
+.cmap .cm-divider { stroke: var(--cm-terrain); stroke-width: 1.2; stroke-dasharray: 4 5; }
+.cmap .cm-strip-arrow { stroke: var(--cm-terrain); stroke-width: 1.6; }
+.cmap .cm-arrowhead { fill: var(--cm-terrain); }
+.cmap .cm-band { fill: var(--c); opacity: 0.07; cursor: zoom-in; }
+body.quarto-dark .cmap .cm-band { opacity: 0.1; }
+
+/* spine and threads */
+.cmap .cm-spine-p { fill: none; stroke: var(--cm-muted); stroke-linecap: round; opacity: 0.7; }
+.cmap .cm-thread-p { fill: none; stroke-linecap: round; opacity: 0.9; transition: opacity 0.15s; }
+.cmap .cm-thread-hit { fill: none; stroke: transparent; pointer-events: stroke; cursor: help; }
+.cmap.cm-focus .cm-thread:not(.is-lit) .cm-thread-p { opacity: 0.08; }
+.cmap.cm-focus .cm-thread.is-lit .cm-thread-p { opacity: 1; }
+.cmap.cm-focus .cm-node:not(.is-lit), .cmap.cm-focus .cm-glyph:not(.is-lit) { opacity: 0.25; }
+
+/* glyphs of the strip */
+.cmap .cm-glyph text { fill: var(--c); font-weight: 300; }
+.cmap .cm-glyph .cm-g2 { font-weight: 200; opacity: 0.9; }
+.cmap .cm-glyph { transition: opacity 0.15s; }
+
+/* nodes */
+.cmap .cm-node { cursor: pointer; outline: none; transition: opacity 0.15s; }
+.cmap .cm-box { fill: var(--cm-card); stroke: var(--c); stroke-width: 1.4; }
+.cmap .cm-node:hover .cm-box, .cmap .cm-node:focus-visible .cm-box { stroke: var(--cm-accent); stroke-width: 2; }
+.cmap .cm-node.is-sel .cm-box { stroke: var(--cm-accent); stroke-width: 2.4; }
+.cmap .cm-node .cm-n-ch, .cmap .cm-node .cm-n-kicker { fill: var(--c); }
+.cmap .cm-node .cm-n-tag, .cmap .cm-node .cm-n-sub { fill: var(--cm-muted); font-style: italic; }
+.cmap .cm-role-legend .cm-box { stroke-width: 2; }
+.cmap .cm-role-legend .cm-n-kicker { fill: var(--cm-accent); letter-spacing: 0.06em; }
+.cmap .cm-role-keystone .cm-box { stroke-width: 2.4; }
+.cmap .cm-role-load .cm-box { stroke-width: 2; fill: color-mix(in srgb, var(--c) 7%, var(--cm-card)); }
+.cmap .cm-chain { stroke: var(--c); stroke-width: 1.4; fill: none; }
+.cmap .cm-loadtag { fill: var(--cm-card); stroke: var(--cm-R2); stroke-width: 1; }
+.cmap .cm-svg .cm-loadtag-t { fill: var(--cm-R2); font-weight: 600; }
+.cmap .cm-has-glyph .cm-box { fill: transparent; stroke: transparent; }
+.cmap .cm-has-glyph:hover .cm-box, .cmap .cm-has-glyph.is-sel .cm-box, .cmap .cm-has-glyph:focus-visible .cm-box { fill: var(--cm-card); }
+.cmap .cm-hit { fill: transparent; }
+.cmap .cm-down { stroke: var(--c); stroke-width: 1.4; fill: none; }
+.cmap .cm-next { fill: none; stroke: var(--cm-accent); stroke-width: 2; stroke-dasharray: 5 3; }
+.cmap .cm-svg .cm-next-t { fill: var(--cm-accent); font-weight: 700; }
+.cmap .cm-olbox { fill: var(--cm-card); stroke: var(--cm-line); }
+.cmap .cm-svg .cm-ol-t { fill: var(--cm-ink); }
+.cmap .cm-hook rect { fill: var(--cm-card); stroke: var(--cm-accent); stroke-width: 1.4; }
+.cmap .cm-hook .cm-hook-perf { stroke: var(--cm-accent); stroke-width: 1; stroke-dasharray: 1.5 1.5; }
+.cmap .cm-hook-btn { cursor: help; }
+
+/* labels */
+.cmap .cm-reg-bg { fill: var(--cm-stage); stroke: var(--c); stroke-width: 1.2; opacity: 0.92; }
+.cmap .cm-svg .cm-reg-t { fill: var(--c); }
+.cmap .cm-svg .cm-reg-x { fill: var(--cm-muted); }
+.cmap .cm-bank { fill: var(--cm-card); stroke: var(--cm-ink); stroke-width: 1.4; }
+.cmap .cm-svg .cm-bank-s, .cmap .cm-svg .cm-exit-t { fill: var(--cm-muted); }
+.cmap .cm-lab-exit { opacity: 0.85; }
+.cmap .cm-outpill { fill: var(--cm-card); stroke: var(--cm-muted); stroke-width: 1; }
+.cmap .cm-svg .cm-outpill-t { fill: var(--cm-ink); }
+.cmap .cm-lab-out a:hover .cm-outpill { stroke: var(--cm-accent); }
+.cmap .cm-found { fill: transparent; stroke: var(--cm-terrain); stroke-width: 1.2; stroke-dasharray: 4 3; }
+.cmap .cm-svg .cm-found-t, .cmap .cm-svg .cm-found-s { fill: var(--cm-muted); }
+.cmap .cm-exam { fill: var(--cm-card); stroke: var(--cm-ink); stroke-width: 1.2; }
+.cmap .cm-exam-flag { stroke: var(--cm-accent); stroke-width: 1.6; fill: none; }
+.cmap .cm-lab-exam:hover .cm-exam { stroke: var(--cm-accent); }
+.cmap .cm-backbtn, .cmap .cm-cmpbtn { fill: var(--cm-card); stroke: var(--cm-line); stroke-width: 1.2; }
+.cmap .cm-lab-back:hover .cm-backbtn, .cmap .cm-lab-cmp:hover .cm-cmpbtn { stroke: var(--cm-accent); }
+.cmap .cm-svg .cm-costs-t { fill: var(--cm-muted); letter-spacing: 0.12em; }
+
+/* tooltip and popover */
+.cmap .cm-tip, .cmap .cm-pop {
+  position: absolute; z-index: 5; display: none; background: var(--cm-card); color: var(--cm-ink);
+  border: 1px solid var(--cm-line); border-radius: 8px; box-shadow: 0 6px 22px rgba(0, 0, 0, 0.14);
+}
+.cmap .cm-tip { max-width: 300px; padding: 0.4rem 0.6rem; font-size: 0.82rem; line-height: 1.35; pointer-events: none; }
+.cmap .cm-pop { padding: 0.7rem 0.85rem 0.6rem; font-size: 0.86rem; line-height: 1.4; max-height: 92%; overflow: auto; }
+.cmap .cm-tip.is-on, .cmap .cm-pop.is-on { display: block; }
+.cmap .cm-x { position: absolute; top: 0.25rem; right: 0.4rem; border: 0; background: none; color: var(--cm-muted); font-size: 1.3rem; line-height: 1; cursor: pointer; }
+.cmap .cm-pop-h { font-weight: 600; font-size: 1rem; padding-right: 1.2rem; }
+.cmap .cm-pop-ch { color: var(--cm-accent); }
+.cmap .cm-sub { font-weight: 400; font-style: italic; color: var(--cm-muted); }
+.cmap .cm-pop-reg { color: var(--c); font-size: 0.78rem; margin: 0.1rem 0 0.4rem; }
+.cmap .cm-fits { font-style: italic; margin: 0.3rem 0 0.45rem; }
+.cmap .cm-lead { margin: 0.3rem 0 0.2rem; font-weight: 600; }
+.cmap .cm-ol { list-style: none; padding: 0; margin: 0 0 0.5rem; }
+.cmap .cm-ol li { margin: 0.15rem 0; padding-left: 1.3rem; text-indent: -1.3rem; }
+.cmap .cm-cn { display: inline-block; width: 1.3rem; text-indent: 0; color: var(--cm-accent); }
+.cmap .cm-legend-ol li b { color: var(--c); }
+.cmap .cm-hookline { color: var(--cm-muted); font-size: 0.82rem; margin: 0.2rem 0 0.45rem; }
+.cmap .cm-ticket { width: 1.15em; height: 0.8em; color: var(--cm-accent); vertical-align: -0.05em; }
+.cmap .cm-lg { margin: 0.35rem 0; }
+.cmap .cm-lg-h { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--cm-muted); }
+.cmap .cm-lg ul { margin: 0.1rem 0 0; padding-left: 1.1rem; }
+.cmap .cm-empty { color: var(--cm-muted); font-size: 0.82rem; margin: 0.3rem 0; }
+.cmap .cm-out { margin-top: 0.45rem; font-size: 0.82rem; }
+.cmap .cm-pill { display: inline-block; border: 1px solid var(--cm-muted); border-radius: 999px; padding: 0 0.5rem; margin: 0.1rem 0; }
+.cmap .cm-stub { color: var(--cm-muted); }
+.cmap .cm-why { color: var(--cm-muted); }
+.cmap .cm-when { margin: 0.2rem 0 0.4rem; }
+.cmap .cm-next-note { display: inline-block; color: var(--cm-accent); font-weight: 700; font-size: 0.8rem; }
+.cmap .cm-cmp { border-collapse: collapse; font-size: 0.82rem; }
+.cmap .cm-cmp th, .cmap .cm-cmp td { padding: 0.15rem 0.5rem 0.15rem 0; text-align: left; }
+.cmap .cm-cmp th { color: var(--cm-muted); font-weight: 500; }
+.cmap .cm-red { color: var(--cm-red); font-weight: 600; }
+.cmap .cm-blue { color: var(--cm-blue); font-weight: 600; }
+
+/* thread legend */
+.cmap .cm-legend ul { list-style: none; padding: 0; margin: 0.5rem 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr)); gap: 0.15rem 1rem; font-size: 0.8rem; }
+.cmap .cm-legend li { display: grid; grid-template-columns: 36px 1fr; column-gap: 0.45rem; padding: 0.15rem 0.3rem; border-radius: 4px; cursor: default; }
+.cmap .cm-legend li svg { grid-row: 1 / span 2; margin-top: 0.35rem; }
+.cmap .cm-legend li .cm-chain-t { grid-column: 2; }
+.cmap .cm-legend li.is-lit { background: var(--cm-ground); }
+.cmap .cm-chain-t { color: var(--cm-muted); }
+
+/* full screen */
+.cmap.cm-is-full { position: fixed; inset: 0; z-index: 2000; margin: 0; padding: 0.7rem 1rem 1rem; background: var(--bs-body-bg, var(--cm-stage)); display: flex; flex-direction: column; }
+.cmap.cm-is-full .cm-stage { flex: 1 1 auto; min-height: 0; }
+html.cm-noscroll, html.cm-noscroll body { overflow: hidden; }
+
+/* narrow screens: list */
+.cmap .cm-list { display: none; }
+.cmap.cm-is-list .cm-list { display: block; }
+.cmap.cm-is-list .cm-bar, .cmap.cm-is-list .cm-stage, .cmap.cm-is-list .cm-legend { display: none; }
+.cmap .cm-mini { width: 100%; height: auto; display: block; margin-bottom: 0.4rem; }
+.cmap .cm-mini text { fill: var(--cm-ink); }
+.cmap .cm-mini .cm-mini-n { fill: var(--c); }
+.cmap .cm-li-reg { border-left: 4px solid var(--c); padding-left: 0.6rem; margin: 0.9rem 0; }
+.cmap .cm-li-reg h4 { color: var(--c); font-size: 1rem; margin: 0 0 0.1rem; }
+.cmap .cm-li-exam { font-size: 0.8rem; color: var(--cm-muted); margin: 0 0 0.3rem; }
+.cmap .cm-li { border-bottom: 1px solid var(--cm-line); }
+.cmap .cm-li summary { padding: 0.35rem 0; cursor: pointer; }
+.cmap .cm-li-ch { font-weight: 700; color: var(--c, var(--cm-accent)); }
+.cmap .cm-li-start .cm-li-ch { color: var(--cm-accent); }
+.cmap .cm-li-b { padding: 0 0 0.5rem 0.2rem; }
+.cmap .cm-li-glyph { color: var(--c); font-weight: 600; margin-left: 0.2rem; }
+.cmap .cm-li-tag { font-size: 0.72rem; border: 1px solid var(--cm-R2); color: var(--cm-R2); border-radius: 999px; padding: 0 0.4rem; }
+.cmap .cm-li-nexttag { border-color: var(--cm-accent); color: var(--cm-accent); }
+.cmap .cm-li-examrow { font-size: 0.85rem; margin: 0.4rem 0; padding: 0.4rem 0.6rem; background: var(--cm-ground); border-radius: 6px; }
+.cmap .cm-li-examrow .cm-pop-h { font-size: 0.9rem; }
+.cmap .cm-li-threads { padding-left: 1rem; font-size: 0.85rem; }
+
+
+/* ---- ECON 312: the price bridge ---- */
+.cmap .cm-wall, .cmap .cm-twoway, .cmap .cm-chain, .cmap .cm-strut, .cmap .cm-loadhook,
+.cmap .cm-sub-pent, .cmap .cm-sub-curtain, .cmap .cm-sub-ray, .cmap .cm-sub-span, .cmap .cm-sub-strut, .cmap .cm-sub-cliff, .cmap .cm-sub-box {
+  fill: none; vector-effect: non-scaling-stroke; stroke-linecap: round; stroke-linejoin: round; }
+.cmap .cm-wall { stroke: var(--cm-R1); stroke-width: 2.2; }
+.cmap .cm-tower { stroke-width: 2.8; }
+.cmap .cm-deck { stroke-width: 3.2; }
+.cmap .cm-hanger { opacity: 0.7; }
+.cmap .cm-twoway { stroke: var(--cm-muted); stroke-width: 1.8; }
+.cmap .cm-arrowopen { fill: none; stroke: var(--cm-muted); stroke-width: 1.6; }
+.cmap .cm-svg .cm-deck-t { fill: var(--cm-red); }
+.cmap .cm-deck-u { stroke: var(--cm-red); stroke-width: 1.3; }
+.cmap .cm-band { opacity: 0.045; }
+body.quarto-dark .cmap .cm-band { opacity: 0.08; }
+
+/* Ch. 6, the load: a chain from Ch. 5 down to a hook on the box */
+.cmap .cm-chain { stroke: var(--c, var(--cm-R1)); stroke: var(--cm-R1); }
+.cmap .cm-loadhook { stroke: var(--cm-R1); stroke-width: 1.6; }
+.cmap .cm-loadring { fill: var(--cm-card); stroke: var(--cm-R1); stroke-width: 1.6; }
+.cmap .cm-svg .cm-n-exam { fill: var(--cm-accent); }
+/* Ch. 9, the strut */
+.cmap .cm-strut { stroke: var(--c); stroke-width: 2.2; vector-effect: none; }
+/* Ch. 32, the synthesis node */
+.cmap .cm-role-keystone .cm-box { stroke-width: 2.6; }
+/* Ch. 0's question tab */
+.cmap .cm-qtab-g { cursor: help; }
+.cmap .cm-qtab-g rect { fill: var(--cm-card); stroke: var(--cm-accent); stroke-width: 1.4; }
+.cmap .cm-svg .cm-qtab-g text { fill: var(--cm-accent); }
+.cmap .cm-svg .cm-n-tag { font-style: italic; fill: var(--cm-muted); }
+.cmap .cm-hookq { font-weight: 600; margin: 0.4rem 0 0.2rem; }
+.cmap .cm-qtab { display: inline-block; border: 1.4px solid var(--cm-accent); color: var(--cm-accent); border-radius: 4px; padding: 0 0.3rem; font-size: 0.8rem; line-height: 1.2; }
+.cmap .cm-succeed .cm-cn { color: var(--cm-blue); font-weight: 700; }
+.cmap .cm-brace { font-style: italic; color: var(--cm-muted); margin: 0 0 0.5rem 1.3rem; }
+.cmap .cm-svg .cm-note-t { fill: var(--cm-muted); font-style: italic; }
+
+/* sub-maps: shapes show once zoomed in a little, their words once zoomed in more */
+.cmap .cm-sub { display: none; }
+.cmap.cm-sub-on .cm-sub { display: inline; }
+.cmap .cm-sub-pent { stroke: var(--cm-blue); stroke-width: 1.6; }
+.cmap .cm-sub-flame { fill: var(--cm-mag); opacity: 0.85; }
+.cmap .cm-sub-curtain { stroke: var(--cm-grn); stroke-width: 2.2; }
+.cmap .cm-sub-ray { stroke: var(--cm-muted); stroke-width: 1.2; }
+.cmap .cm-sub-dot { fill: var(--cm-muted); }
+.cmap .cm-sub-cliff { fill: var(--cm-ground); stroke: var(--cm-ink); stroke-width: 1.4; }
+.cmap .cm-sub-span { stroke: var(--cm-ink); stroke-width: 2.4; }
+.cmap .cm-sub-strut { stroke: var(--cm-ink); stroke-width: 1.6; }
+.cmap .cm-sub-box { fill: var(--cm-card); stroke: var(--cm-blue); stroke-width: 1.3; }
+.cmap .cm-sub-box-mkt { stroke: var(--cm-red); }
+.cmap .cm-sublabs { pointer-events: none; }
+.cmap .cm-svg .cm-sl-cap { fill: var(--cm-muted); font-weight: 700; letter-spacing: 0.03em; }
+.cmap .cm-svg .cm-sl-mag { fill: var(--cm-mag); font-weight: 600; }
+.cmap .cm-svg .cm-sl-blue { fill: var(--cm-blue); }
+.cmap .cm-svg .cm-sl-grn { fill: var(--cm-grn); }
+.cmap .cm-svg .cm-sl-gray { fill: var(--cm-muted); }
+.cmap .cm-svg .cm-sl-ink { fill: var(--cm-ink); }
+.cmap .cm-svg .cm-sl-it { font-style: italic; }
+.cmap .cm-svg .cm-sl-box { fill: var(--cm-blue); font-weight: 600; }
+.cmap .cm-svg .cm-sl-red { fill: var(--cm-red); }
+
+/* list */
+.cmap .cm-mini .cm-mini-p { fill: var(--cm-red); }
+.cmap .cm-li-note { font-style: italic; color: var(--cm-muted); font-size: 0.85rem; }
+.cmap .cm-li-tag { border-color: var(--cm-accent); color: var(--cm-accent); }
+
+/* placement: page bottom, full width */
+.course-map-wide { max-width: 1480px; margin: 1rem auto 2.5rem; padding: 0 1rem; }

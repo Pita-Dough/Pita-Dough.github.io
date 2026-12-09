@@ -10,8 +10,11 @@ project:
   resources:
     - files/
     - econ212/files/
+    - econ212/map/
     - econ312/files/
+    - econ312/map/
     - econ395/files/
+    - econ395/map/
     - CNAME
 
 website:

@@ -1,0 +1,240 @@
+%% ============================================================
+%%  hopeHW.sty  —  Hope College Homework Style
+%% ============================================================
+%%  A minimal, elegant style for student problem-set submissions.
+%%
+%%  This version FEEDS OFF hopeBase.sty: it inherits the shared
+%%  foundation (fonts, palette, workhorse packages, tcolorbox)
+%%  from that one master file and adds only what is genuinely
+%%  homework-specific — the two-column title block, \problem /
+%%  parts / answer boxes, the R-code environment, and a handful
+%%  of math conveniences.  Change a color or a font in
+%%  hopeBase.sty and it propagates here automatically.
+%%
+%%  STUDENTS: you never need to read this file.
+%%  Put it (and hopeBase.sty) in the same folder as your .tex
+%%  and write \usepackage{hopeHW} in your preamble.  See the
+%%  template for everything else.
+%%
+%%  Design goals (unchanged):
+%%    * skimmable  — every problem gets a ruled heading, every
+%%                   final answer gets a shaded box
+%%    * grayscale  — prints beautifully in black & white
+%%    * tiny API   — students learn ~6 commands, total
+%%
+%%  Brand colors from Hope College Public Affairs & Marketing.
+%% ============================================================
+
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{hopeHW}[2026/07/17 v2.1 Hope College homework style (built on hopeBase)]
+
+%% ------------------------------------------------------------
+%%  0. Inherit the shared foundation.
+%% ------------------------------------------------------------
+%%  Homework loads hopeBase DIRECTLY, not hopeSyllabus: it uses
+%%  none of the syllabus-specific machinery (ruled section heads,
+%%  \entry, the logistics banner), so pulling those in would be
+%%  dead weight.  From hopeBase we get, already configured:
+%%    * fonts (kpfonts / charter+mathpazo fallback), fontenc,
+%%      microtype, parskip
+%%    * geometry (0.75in margins, includehead)
+%%    * palette: HopeBlue, HopeOrange, InkGray, PaperGray
+%%    * amsmath, booktabs, array, tabularx, longtable, enumitem,
+%%      etoolbox, xparse, xcolor[dvipsnames], fancyhdr, lastpage
+%%    * tcolorbox[breakable,skins]  (used by our answer box)
+%%    * the \course metadata setter + \emailfont
+%%  We do NOT get hyperref from base (each child loads it last);
+%%  homework loads it itself at the end of this file.
+\RequirePackage{hopeBase}
+
+%% ------------------------------------------------------------
+%%  1. Homework-specific line spacing
+%% ------------------------------------------------------------
+%%  Syllabi breathe at 1.25; problem sets are tighter at 1.12 so
+%%  long derivations don't sprawl.
+\linespread{1.12}\selectfont
+
+%% ------------------------------------------------------------
+%%  2. Extra packages hopeSyllabus doesn't load
+%% ------------------------------------------------------------
+\RequirePackage{amssymb,mathtools}   % amsmath itself comes from the parent
+\RequirePackage{graphicx}
+\RequirePackage{needspace}
+\RequirePackage{listings}
+
+%% ------------------------------------------------------------
+%%  3. Homework-specific metadata
+%% ------------------------------------------------------------
+%%  \course is inherited from hopeSyllabus; these are new.
+\newcommand{\name}[1]{\gdef\hope@name{#1}}
+\newcommand{\assignment}[1]{\gdef\hope@assignment{#1}}
+\newcommand{\due}[1]{\gdef\hope@due{#1}}
+\newcommand{\collaborators}[1]{\gdef\hope@collab{#1}}
+
+\gdef\hope@name{}
+\gdef\hope@assignment{}
+\gdef\hope@due{}
+\gdef\hope@collab{}
+
+%% ------------------------------------------------------------
+%%  4. Title block — compact, two columns, one orange accent
+%% ------------------------------------------------------------
+%%  Overrides the syllabus \maketitle with the homework header.
+\renewcommand{\maketitle}{%
+	\hypersetup{pdftitle={\hope@course{} \hope@assignment},
+		pdfauthor={\hope@name}}%
+	\thispagestyle{hopefirst}%
+	{\color{HopeOrange}\hrule height 2.5pt}%
+	\vspace{0.9em}%
+	\noindent
+	\parbox[t]{0.62\textwidth}{\raggedright
+		{\Large\bfseries\color{HopeBlue}\hope@course
+			\ifdefempty{\hope@assignment}{}{\;---\;\hope@assignment}}\\[0.35em]
+		\ifdefempty{\hope@due}{}%
+		{{\color{InkGray}Due: \hope@due}}%
+	}%
+	\hfill
+	\parbox[t]{0.34\textwidth}{\raggedleft
+		\ifdefempty{\hope@name}{}{{\large\bfseries\hope@name}\\[0.35em]}%
+		\ifdefempty{\hope@collab}{}%
+		{{\small\color{InkGray}Worked with: \hope@collab}}%
+	}%
+	\par\vspace{0.9em}%
+	{\color{HopeBlue}\hrule height 0.5pt}%
+	\vspace{1.2em}%
+}
+
+%% ------------------------------------------------------------
+%%  5. Headers & footers
+%% ------------------------------------------------------------
+%%  The parent defines a "hopesyl" page style and makes it the
+%%  default; homework wants its own first-page and main-page
+%%  styles, so we define and activate them here.
+\fancypagestyle{hopefirst}{%
+	\fancyhf{}%
+	\renewcommand{\headrulewidth}{0pt}%
+	\fancyfoot[R]{\footnotesize\color{InkGray}Page \thepage\ of \pageref*{LastPage}}%
+}
+\fancypagestyle{hopemain}{%
+	\fancyhf{}%
+	\renewcommand{\headrulewidth}{0.4pt}%
+	\renewcommand{\headrule}{{\color{HopeBlue}\hrule height 0.4pt width \headwidth}}%
+	\fancyhead[L]{\footnotesize\color{InkGray}\hope@name}%
+	\fancyhead[R]{\footnotesize\color{InkGray}\hope@course
+		\ifdefempty{\hope@assignment}{}{\;---\;\hope@assignment}}%
+	\fancyfoot[R]{\footnotesize\color{InkGray}Page \thepage\ of \pageref*{LastPage}}%
+}
+\pagestyle{hopemain}
+
+%% ------------------------------------------------------------
+%%  6. Problems — the skim anchors
+%% ------------------------------------------------------------
+%%  \problem            -> "Problem 1", "Problem 2", ... automatically
+%%  \problem[10 pts]    -> "Problem 3 (10 pts)"
+%%  \skipto{7}          -> next \problem prints "Problem 7"
+\newcounter{problem}
+\NewDocumentCommand{\problem}{o}{%
+	\stepcounter{problem}%
+	\par\addvspace{1.8em plus 0.6em}%
+	\needspace{5\baselineskip}%
+	\noindent{\large\bfseries\color{HopeBlue}Problem \theproblem
+		\IfValueT{#1}{\;{\normalfont\normalsize\color{InkGray}(#1)}}}%
+	\par\nobreak\vspace{3pt}%
+	\noindent{\color{HopeBlue}\rule{\linewidth}{0.6pt}}%
+	\par\nobreak\addvspace{0.6em}%
+}
+\newcommand{\skipto}[1]{\setcounter{problem}{\numexpr#1-1\relax}}
+
+%% ------------------------------------------------------------
+%%  7. Parts — (a), (b), (c); nest for (i), (ii), (iii)
+%% ------------------------------------------------------------
+\newlist{parts}{enumerate}{2}
+\setlist[parts,1]{label=(\alph*), font=\bfseries\color{HopeBlue},
+	leftmargin=2.2em, itemsep=0.6em, topsep=0.4em}
+\setlist[parts,2]{label=(\roman*), font=\bfseries\color{HopeBlue},
+	leftmargin=2.2em, itemsep=0.4em, topsep=0.3em}
+
+%% ------------------------------------------------------------
+%%  8. The answer box — the whole point of this file
+%% ------------------------------------------------------------
+%%  \ans{...}                       for short answers
+%%  \begin{answer} ... \end{answer} for long ones
+%%  (tcolorbox is already loaded by the parent.)
+\newtcolorbox{answer}{%
+	enhanced, breakable,
+	colback   = PaperGray,
+	colframe  = HopeBlue,
+	boxrule   = 0pt,
+	leftrule  = 3pt,
+	arc       = 1pt,
+	left      = 9pt, right = 9pt, top = 7pt, bottom = 7pt,
+	before skip = 0.9em, after skip = 1.1em,
+	before upper = {{\bfseries\color{HopeBlue}Answer.}\ \ },
+}
+\newcommand{\ans}[1]{\begin{answer}#1\end{answer}}
+
+%% ------------------------------------------------------------
+%%  9. Small conveniences
+%% ------------------------------------------------------------
+\newcommand{\pd}[2]{\frac{\partial #1}{\partial #2}}   % \pd{U}{x}
+\newcommand{\dd}[2]{\frac{d #1}{d #2}}                 % \dd{y}{x}
+\newcommand{\lag}{\mathcal{L}}                         % Lagrangian
+\newcommand{\st}{\ \text{s.t.}\ \ }                    % "subject to"
+\newcommand{\code}[1]{\texttt{#1}}                     % inline code / filenames
+
+% centered image, width as a fraction of the text width:
+%   \pic{graph.png}        (default 70% wide)
+%   \pic[0.5]{graph.png}   (50% wide)
+\newcommand{\pic}[2][0.7]{%
+	\par\begin{center}\includegraphics[width=#1\linewidth]{#2}\end{center}\par}
+
+% vertical room for a hand-drawn graph:  \drawspace[6cm]
+\newcommand{\drawspace}[1][5cm]{\par\vspace*{#1}\par}
+
+%% ------------------------------------------------------------
+%% 10. R code — \begin{Rcode} ... \end{Rcode}
+%% ------------------------------------------------------------
+\lstdefinelanguage{Rlang}{
+	keywords={function,if,else,repeat,while,for,in,next,break,
+		TRUE,FALSE,NULL,NA,Inf,NaN,library,require,return},
+	otherkeywords={<-,<<-,\%>\%,|>,\%in\%},
+	sensitive=true,
+	morecomment=[l]{\#},
+	morestring=[b]",
+	morestring=[b]',
+}
+\lstnewenvironment{Rcode}{%
+	\lstset{language=Rlang,
+		basicstyle       = \ttfamily\small,
+		keywordstyle     = \bfseries\color{HopeBlue},
+		commentstyle     = \itshape\color{InkGray},
+		stringstyle      = \color{InkGray},
+		showstringspaces = false,
+		columns          = fullflexible,
+		backgroundcolor  = \color{PaperGray},
+		frame            = l,
+		framerule        = 2pt,
+		rulecolor        = \color{HopeBlue},
+		xleftmargin      = 10pt,
+		framexleftmargin = 6pt,
+		aboveskip        = 0.9em,
+		belowskip        = 0.9em,
+		breaklines       = true,
+		tabsize          = 2}%
+}{}
+
+%% ------------------------------------------------------------
+%% 11. Hyperlinks (loaded last, as tradition demands)
+%% ------------------------------------------------------------
+%%  hopeBase intentionally does NOT load hyperref, so each child
+%%  loads it last itself.  The \maketitle block sets pdftitle /
+%%  pdfauthor per document.
+\RequirePackage{hyperref}
+\hypersetup{colorlinks=true,
+	linkcolor=HopeBlue, urlcolor=HopeBlue, citecolor=HopeBlue,
+	breaklinks=true}
+
+\endinput
+%% ============================================================
+%%  END OF hopeHW.sty
+%% ============================================================

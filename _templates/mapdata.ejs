@@ -1,0 +1,10 @@
+```{=html}
+<%
+  // Hands schedule.yml to the course map (econ<course>/map/course-map.js), which takes each chapter's links,
+  // the exam dates, practice exams and the "next class" marker from here.
+  // URI-encoded JSON in an attribute: it survives EJS and Pandoc untouched (a <script> body gets HTML-escaped).
+  const rows = items.map(r => ({ iso: r.iso, day: r.day, topic: r.topic, type: r.type, unit: r.unit,
+                                 materials: (r.materials || []).map(m => ({ label: m.label, href: m.href, kind: m.kind })) }));
+%>
+<div id="cmap-schedule" hidden data-rows="<%- encodeURIComponent(JSON.stringify(rows)) %>"></div>
+```

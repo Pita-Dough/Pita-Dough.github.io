@@ -4,28 +4,65 @@
   //   materials:
   //   - label: 'Ch. 5 notes'
   //     href: files/lecture-notes/ch5_elasticity.pdf
-  //     kind: lecture-notes        # lecture-notes | class-notes | handouts | practice-exams | problem-sets
+  //     kind: lecture-notes        # lecture-notes | class-notes | handouts | exams | practice-exams | problem-sets | course-docs | templates
+  //     alt:                       # optional extra links shown after the label (an answer key, other formats)
+  //     - {label: key, href: files/handouts/ch5_KEY.pdf}
   // A material without a kind is listed under "Other".
-  const order = (templateParams.kinds || 'lecture-notes,class-notes,handouts,practice-exams').split(',');
+  // Template params:  kinds    = comma list, in display order
+  //                   dropdown = "true" -> one collapsible <details> per kind (default: open grid of lists)
+  //                   unitkinds= kinds that are split under unit headings (dropdown mode), e.g. "handouts,exams"
+  //                   units    = "1=Name;2=Name;..." unit headings, from each class day's `unit` field in schedule.yml
+  const tp = (typeof templateParams !== 'undefined' && templateParams) || {};
+  const order = (tp.kinds || 'lecture-notes,class-notes,handouts,practice-exams').split(',');
   const names = { 'lecture-notes': 'Lecture notes', 'class-notes': 'Class notes', 'handouts': 'Handouts',
-                  'practice-exams': 'Practice exams', 'problem-sets': 'Problem sets', 'other': 'Other' };
+                  'practice-exams': 'Practice exams', 'problem-sets': 'Problem sets', 'exams': 'Exams',
+                  'course-docs': 'Syllabus and course documents', 'templates': 'Student templates', 'other': 'Other' };
+  const dropdown = tp.dropdown === 'true';
+  const unitKinds = (tp.unitkinds || '').split(',');
+  const unitNames = {};
+  (tp.units || '').split(';').forEach(s => { const i = s.indexOf('='); if (i > 0) unitNames[s.slice(0, i).trim()] = s.slice(i + 1).trim(); });
   const groups = {};
   for (const r of items) for (const m of (r.materials || [])) {
     const k = (m.kind && order.indexOf(m.kind) > -1) ? m.kind : 'other';
     (groups[k] = groups[k] || []).push({ m: m, r: r });
   }
   const kinds = order.concat(groups.other ? ['other'] : []);
-%>
+  const li = (g) => {
+%><li><a href="<%- g.m.href %>"><%= g.m.label %></a><% for (const a of (g.m.alt || [])) { %><a class="mat-key" href="<%- a.href %>"><%= a.label %></a><% } %> <% if (g.m.kind !== 'course-docs' && g.m.kind !== 'templates') { %><span class="mat-date"><%= g.r.day %></span><% } %></li>
+<% }; %>
+<% if (!dropdown) { %>
 <div class="mat-grid">
 <% for (const k of kinds) { %>
 <section class="mat-group" id="mat-<%= k %>">
 <h3><%= names[k] || k %></h3>
 <% if (!groups[k]) { %><p class="mat-empty">Nothing posted yet.</p><% } else { %>
 <ul class="mat-list">
-<% for (const g of groups[k]) { %><li><a href="<%- g.m.href %>"><%= g.m.label %></a> <span class="mat-date"><%= g.r.day %></span></li><% } %>
+<% for (const g of groups[k]) { li(g); } %>
 </ul>
 <% } %>
 </section>
 <% } %>
 </div>
+<% } else { %>
+<div class="mat-acc">
+<% for (const k of kinds) { if (!groups[k]) continue; %>
+<details class="mat-det" id="mat-<%= k %>">
+<summary><%= names[k] || k %> <span class="mat-count"><%= groups[k].length %></span></summary>
+<div class="mat-body">
+<% if (unitKinds.indexOf(k) > -1) { const byUnit = {}; for (const g of groups[k]) (byUnit[g.r.unit || 0] = byUnit[g.r.unit || 0] || []).push(g);
+     for (const u of Object.keys(byUnit).sort()) { %>
+<h4 class="mat-unit"><%= unitNames[u] ? ('Unit ' + u + ' · ' + unitNames[u]) : (u === '0' ? 'Other' : 'Unit ' + u) %></h4>
+<ul class="mat-list mat-cols">
+<% for (const g of byUnit[u]) { li(g); } %>
+</ul>
+<% } } else { %>
+<ul class="mat-list mat-cols">
+<% for (const g of groups[k]) { li(g); } %>
+</ul>
+<% } %>
+</div>
+</details>
+<% } %>
+</div>
+<% } %>
 ```

@@ -2,6 +2,15 @@
 title: "ECON 395: Game Theory"
 subtitle: "Spring 2027"
 listing:
+  - id: announcements
+    contents: announcements.yml
+    template: ../_templates/announcements.ejs
+    sort: false
+    sort-ui: false
+    filter-ui: false
+    page-size: 500
+    template-params:
+      open: "3"
   - id: upcoming
     contents: schedule.yml
     template: ../_templates/upcoming.ejs
@@ -9,8 +18,6 @@ listing:
     sort-ui: false
     filter-ui: false
     page-size: 500
-    template-params:
-      moodle: "https://courses202701.hope.edu/"  # TODO: confirm the Spring 2027 Moodle URL
   - id: cal
     contents: schedule.yml
     template: ../_templates/calendar.ejs
@@ -34,8 +41,13 @@ listing:
     sort-ui: false
     filter-ui: false
     page-size: 500
-    template-params:
-      moodle: "https://courses202701.hope.edu/"  # TODO: confirm the Spring 2027 Moodle URL
+  - id: mapdata
+    contents: schedule.yml
+    template: ../_templates/mapdata.ejs
+    sort: false
+    sort-ui: false
+    filter-ui: false
+    page-size: 500
 page-layout: custom
 ---
 
@@ -52,16 +64,21 @@ page-layout: custom
 
 ::: {.moodle-banner}
 **Everything you submit goes through Moodle.** Notes, handouts and the schedule live here.
-
-[Open Moodle ↗](https://courses202701.hope.edu/){.submit-btn}
 :::
 
 ::: {.course-jump}
+[Announcements](#announcements-sec)
 [Coming up](#coming-up)
 [Calendar](#calendar)
 [Materials](#materials-sec)
 [Course information](#course-info)
+[Course map](#course-map)
 [Syllabus (PDF)](files/ECON395_Syllabus.pdf)
+:::
+
+## Announcements {#announcements-sec}
+
+::: {#announcements}
 :::
 
 ## Coming up {#coming-up}
@@ -109,6 +126,22 @@ page-layout: custom
 
 ::: {.course-fig .course-fig-r}
 {{< include ../_figures/e395-right.html >}}
+:::
+
+:::
+
+::: {.course-map-wide}
+
+## Course map {#course-map}
+
+```{=html}
+<link rel="stylesheet" href="map/course-map.css">
+<div class="cmap" data-cmap="map/econ395-map.json" data-cmap-schedule="cmap-schedule"></div>
+<script src="map/d3.v7.min.js"></script>
+<script src="map/course-map.js"></script>
+```
+
+::: {#mapdata .cmap-data}
 :::
 
 :::

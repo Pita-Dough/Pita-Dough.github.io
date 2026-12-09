@@ -1,0 +1,35 @@
+```{=html}
+<%
+  // Class announcements, newest first. Source: econ<course>/announcements.yml, written by
+  // _schedule/post_announcements.py from the approved announcements .txt (never hand-typed names).
+  //   - iso: '2027-01-13'
+  //     day: 'Wednesday, January 13'
+  //     groups:
+  //     - heading: 'EXAM 1'
+  //       items: ['Exam 1 is ...', '...']
+  // The newest `open` class days show in full; older ones fold into "Earlier announcements".
+  const nOpen = parseInt(templateParams.open || '3', 10);
+  const posts = items.filter(p => p && p.iso).slice().sort((a, b) => (a.iso < b.iso ? 1 : a.iso > b.iso ? -1 : 0));
+  const recent = posts.slice(0, nOpen), older = posts.slice(nOpen);
+  const one = (p, latest) => {
+%>
+<article class="ann-post<%= latest ? ' ann-latest' : '' %>" data-iso="<%= p.iso %>">
+<p class="ann-date"><%= p.day %><% if (latest) { %> <span class="ann-chip">Latest</span><% } %></p>
+<% for (const g of (p.groups || [])) { %>
+<% if (g.heading) { %><h4 class="ann-head"><%= g.heading %></h4><% } %>
+<ul class="ann-items">
+<% for (const it of (g.items || [])) { %><li><%= it %></li><% } %>
+</ul>
+<% } %>
+</article>
+<% }; %>
+<div class="ann-box">
+<% if (posts.length === 0) { %><p class="ann-empty">No announcements yet.</p><% } %>
+<% recent.forEach((p, i) => one(p, i === 0)); %>
+<% if (older.length) { %>
+<details class="ann-older"><summary>Earlier announcements (<%= older.length %>)</summary>
+<% older.forEach(p => one(p, false)); %>
+</details>
+<% } %>
+</div>
+```

@@ -31,7 +31,7 @@ YEAR = 2027
 # Final-exam rows (the .tex keeps these in macros, so set them here).
 #   (ISO date, day label, topic, notes)
 FINALS = [
-    ("2027-05-04", "Tue May 4", "Final Exam", "12:30–2:30 PM; Ch. 11 + Special Study"),
+    ("2027-05-04", "Tue May 4", "Final Exam", "12:30–2:30 PM; Ch. 11 + Special Topics"),
 ]
 
 # Put a "Submit on Moodle" button on rows where a problem set is due?

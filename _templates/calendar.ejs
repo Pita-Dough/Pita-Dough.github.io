@@ -1,5 +1,6 @@
 ```{=html}
 <%
+  const tp = (typeof templateParams !== 'undefined' && templateParams) || {};
   // Group rows by week, keeping file order.
   const weeks = [];
   for (const r of items) {
@@ -9,13 +10,16 @@
   // Legend: one chip per unit, labelled from that unit's exam row.
   const units = {};
   for (const r of items) if (r.type === 'exam' && r.unit && !units[r.unit]) units[r.unit] = r;
+  // Template params: matmax = most material links shown on one day's card (rest: "+N more", jumps to Materials);
+  //                  static = "true" -> no past-dimming / next-class highlight (a finished term).
+  const matMax = parseInt(tp.matmax || '99', 10);
   const card = (r) => {
 %>
 <div class="cal-card cal-<%= r.type %><% if (r.unit) { %> cal-u<%= r.unit %><% } %>" data-iso="<%= r.iso %>">
 <span class="cal-date"><%= r.day %></span>
 <span class="cal-topic"><%= r.topic %></span>
 <% if (r.notes && r.notes !== 'No Class') { %><span class="cal-notes"><%= r.notes %></span><% } %>
-<% if (r.materials) { %><span class="cal-mat"><% for (const m of r.materials) { %><a href="<%- m.href %>"><%= m.label %></a><% } %></span><% } %>
+<% const ms = (r.materials || []).filter(m => m.kind !== 'course-docs' && m.kind !== 'templates'); if (ms.length) { %><span class="cal-mat"><% for (const m of ms.slice(0, matMax)) { %><a href="<%- m.href %>"><%= m.label %></a><% } %><% if (ms.length > matMax) { %><a class="cal-more" href="#materials-sec">+<%= ms.length - matMax %> more</a><% } %></span><% } %>
 </div>
 <% }; %>
 <div class="cal-legend">
@@ -34,7 +38,7 @@
 <% } } %>
 <% } %>
 </div>
-<script>
+<% if (tp.static !== 'true') { %><script>
 (function () {
   const d = new Date(), p = n => String(n).padStart(2, '0');
   const today = d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate());
@@ -45,4 +49,5 @@
   });
 })();
 </script>
+<% } %>
 ```

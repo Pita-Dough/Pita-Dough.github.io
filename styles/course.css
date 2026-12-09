@@ -24,7 +24,7 @@ table.sched td {
   padding-top: 1rem !important;
   border-bottom: 1px solid var(--course-next-border) !important;
 }
-.sched-mat a { display: block; }
+.sched-mat .sched-m { display: block; }
 .sched-exam td { background-color: var(--course-exam-bg); }
 .sched-exam .sched-topic { font-weight: 700; color: var(--course-exam-fg); }
 .sched-noclass td { color: var(--course-noclass-fg); font-style: italic; }
@@ -87,7 +87,7 @@ table.course-info { width: auto !important; border-top: none !important; border-
   table.sched td { border: none; padding: 0.05rem 0; }
   .sched-date { font-size: 0.78rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.03em; color: var(--course-next-border); }
   .sched-topic { font-weight: 600; }
-  .sched-mat a { display: inline-block; margin-right: 0.8rem; }
+  .sched-mat .sched-m { display: inline-block; margin-right: 0.8rem; }
   .sched-notes { font-size: 0.85rem; }
   .sched-week td { padding: 0.9rem 0.5rem 0.2rem !important; }
   .sched-row.is-next td:first-child { box-shadow: none; }
@@ -247,6 +247,7 @@ svg.fig text.tc3, svg.fig tspan.tc3 { fill: var(--fig-red); }
 .cal-u2 { background-color: var(--cal-u2); }
 .cal-u3 { background-color: var(--cal-u3); }
 .cal-u4 { background-color: var(--cal-u4); }
+.cal-u5 { background-color: var(--cal-u5); }
 .cal-card.cal-exam { background-color: var(--cal-exam-bg); color: var(--cal-exam-fg); }
 .cal-card.cal-exam a { color: inherit; }
 .cal-card.cal-noclass { background: repeating-linear-gradient(135deg, transparent 0 7px, var(--paper-rule) 7px 9px); color: var(--course-noclass-fg); }
@@ -267,7 +268,59 @@ svg.fig text.tc3, svg.fig tspan.tc3 { fill: var(--fig-red); }
 .mat-group h3 { font-size: 1.05rem; margin: 0.4rem 0 0.3rem; }
 .mat-list { list-style: none; padding-left: 0; margin: 0; }
 .mat-list li { margin: 0.15rem 0; }
-.mat-date { font-size: 0.8rem; opacity: 0.7; margin-left: 0.3rem; }
+.mat-date { font-size: 0.8rem; opacity: 0.7; margin-left: 0.3rem; white-space: nowrap; }
 .mat-empty { font-size: 0.9rem; opacity: 0.65; font-style: italic; margin: 0; }
 details.sched-details { margin: 0.5rem 0 1.5rem; }
 details.sched-details > summary { cursor: pointer; font-weight: 500; font-size: 1.15rem; padding: 0.3rem 0; }
+
+/* Class announcements (econ<course>/announcements.yml via _templates/announcements.ejs; added 2026-12-09).
+   Newest class days open, older ones folded; colors from the theme variables, so dark mode follows. */
+.ann-box {
+  border: 1px solid var(--paper-rule);
+  border-left: 4px solid var(--paper-accent);
+  border-radius: 0.35rem;
+  padding: 0.3rem 1rem 0.5rem;
+  margin-bottom: 1.5rem;
+}
+.ann-post { padding: 0.55rem 0 0.4rem; border-bottom: 1px solid var(--paper-rule); }
+.ann-box > .ann-post:last-of-type, .ann-older .ann-post:last-child { border-bottom: none; }
+.ann-date { margin: 0 0 0.2rem; font-size: 0.8rem; font-weight: 600; color: var(--course-next-border);
+            text-transform: uppercase; letter-spacing: 0.03em; }
+.ann-chip { display: inline-block; margin-left: 0.4rem; padding: 0 0.45rem; border-radius: 1rem; font-size: 0.7rem;
+            background-color: var(--course-next-border); color: var(--bs-body-bg); letter-spacing: 0.04em; }
+.ann-head { font-size: 0.86rem; font-weight: 600; margin: 0.45rem 0 0.1rem; letter-spacing: 0.02em; }
+ul.ann-items { margin: 0 0 0.2rem; padding-left: 1.2rem; font-size: 0.93rem; }
+ul.ann-items li { margin-bottom: 0.15rem; }
+.ann-empty { margin: 0.4rem 0; opacity: 0.75; }
+.ann-older summary { cursor: pointer; font-size: 0.9rem; padding: 0.4rem 0 0.2rem; color: var(--paper-accent); }
+#listing-announcements { margin-bottom: 0; }
+
+/* Materials as dropdowns (_templates/materials.ejs with dropdown: "true"; ECON 312, 2026-12-09) */
+.mat-acc { display: flex; flex-direction: column; gap: 0.5rem; margin-bottom: 1.2rem; }
+details.mat-det { border: 1px solid var(--paper-rule); border-radius: 0.35rem; background-color: var(--course-row-alt); }
+details.mat-det > summary { cursor: pointer; padding: 0.55rem 0.9rem; font-weight: 600; color: var(--course-next-border); }
+details.mat-det[open] > summary { border-bottom: 1px solid var(--paper-rule); }
+.mat-count { display: inline-block; margin-left: 0.4rem; padding: 0 0.5rem; border-radius: 1rem; font-size: 0.72rem; font-weight: 600;
+             background-color: var(--course-next-border); color: var(--bs-body-bg); vertical-align: 0.08em; }
+.mat-body { padding: 0.2rem 0.9rem 0.7rem; }
+.mat-unit { margin: 0.8rem 0 0.25rem; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.03em; text-transform: uppercase; color: var(--course-next-border); }
+.mat-cols { display: grid; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); column-gap: 1.2rem; }
+a.mat-key { display: inline-block; margin-left: 0.35rem; padding: 0 0.4rem; font-size: 0.72rem; line-height: 1.5; border: 1px solid var(--paper-accent); border-radius: 0.3rem; vertical-align: 0.06em; }
+a.mat-key:hover { background-color: var(--paper-btn-hover); text-decoration: none; }
+.cal-more { font-style: italic; }
+
+/* About page (index.qmd, 2026-12-09): the course grid with a portrait on the left and link buttons on the right. */
+.about-portrait img { display: block; width: 100%; max-width: 230px; margin: 0 auto; border-radius: 10%; border: 1px solid #ddd; padding: 3px; background: var(--bs-body-bg, #fffaf2); }
+.about-links { display: flex; flex-direction: column; gap: 0.55rem; max-width: 230px; margin: 0 auto; width: 100%; }
+.about-link { display: block; text-align: center; font-size: 0.92rem; padding: 0.3rem 0.9rem; border: 1px solid var(--course-next-border); border-radius: 1rem; }
+.about-link:hover { background-color: var(--course-next-bg); text-decoration: none; }
+.about-link .bi { margin-right: 0.3rem; }
+/* Below the wide layout the two side columns sit in a row above the text: portrait left, links right. */
+@media (max-width: 1249px) {
+  .about-shell { grid-template-columns: minmax(0, 14rem) minmax(0, 1fr); align-items: center; justify-items: center; }
+  .about-shell .about-links { margin: 0; justify-self: start; width: 15rem; max-width: 100%; }
+}
+@media (max-width: 560px) {
+  .about-shell { grid-template-areas: "l r" "main main"; grid-template-columns: minmax(0, 9rem) minmax(0, 1fr); gap: 0.8rem 1rem; }
+  .about-shell .course-fig { display: block; }
+}
