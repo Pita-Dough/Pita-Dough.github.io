@@ -4,3 +4,6 @@
 
 **/*.quarto_ipynb
 __pycache__/
+
+# Parked, not-yet-approved files (never commit; a public repo would expose them)
+**/_unposted/

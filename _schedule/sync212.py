@@ -157,5 +157,10 @@ for r in rows:
         out.append(f"    href: {q(mat['href'])}")
         if mat.get("kind"):
             out.append(f"    kind: {mat['kind']}")
+        for j, a in enumerate(mat.get("alt") or []):   # extra links (key, .tex, Word), kept on re-sync
+            if j == 0:
+                out.append("    alt:")
+            out.append(f"    - label: {q(a['label'])}")
+            out.append(f"      href: {q(a['href'])}")
 open(YAML_FILE, "w", encoding="utf-8").write("\n".join(out) + "\n")
 print(f"Wrote {len(rows)} rows to {YAML_FILE}.")

@@ -25,6 +25,8 @@ listing:
     sort-ui: false
     filter-ui: false
     page-size: 500
+    template-params:
+      matmax: "4"
   - id: materials
     contents: schedule.yml
     template: ../_templates/materials.ejs
@@ -33,7 +35,11 @@ listing:
     filter-ui: false
     page-size: 500
     template-params:
-      kinds: "lecture-notes,class-notes,handouts,practice-exams"
+      kinds: "course-docs,lecture-notes,class-notes,handouts,exams,practice-exams,templates"
+      kindnames: "exams=Old exams"
+      dropdown: "true"
+      unitkinds: "handouts,exams,practice-exams"
+      units: "1=How Markets Work (Ch. 5–7);2=When Markets Fail (Ch. 8–11);3=Firm Behavior (Ch. 14–16);4=Market Structure and Factor Markets (Ch. 17–20)"
   - id: schedule
     contents: schedule.yml
     template: ../_templates/schedule.ejs

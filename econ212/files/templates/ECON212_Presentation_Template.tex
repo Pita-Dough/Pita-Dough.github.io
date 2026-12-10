@@ -1,0 +1,105 @@
+%% ============================================================
+%%  ECON 212 --- Lightning Presentation Template
+%% ============================================================
+%%  Three slides.  Three minutes.  One argument.
+%%
+%%  Fill in the four fields below, then replace the placeholder
+%%  text on each of the three frames.  Do not add a fourth frame:
+%%  the style will warn you at compile time if you do.
+%%
+%%  To compile: keep hopeBeamer.sty in the same folder as this
+%%  file and run pdflatex twice.  (On Overleaf: upload
+%%  hopeBeamer.sty into the project, then Recompile.)
+%%
+%%  Submit the PDF --- not the .tex --- via Moodle by 8:00AM on
+%%  the day of class, together with the written report.
+%% ============================================================
+
+\documentclass[aspectratio=169,11pt]{beamer}
+\usepackage[lightning]{hopeBeamer}
+
+\course{ECON 212}
+\semester{Spring 2027}
+\team{Team 0 --- Name, Name, Name, Name}
+
+\begin{document}
+
+%% ------------------------------------------------------------
+%%  Slide 1 of 3 --- introduce the problem
+%% ------------------------------------------------------------
+%%  What is the market, phenomenon, policy, or pundit?
+%%  What is being proposed, and by whom?
+%%  Say plainly whether you are calling this a snake-oil solution
+%%  or a good one.  Do not save the verdict for the end.
+\begin{frame}{The problem}
+	\framesubtitle{A snake-oil solution \quad / \quad A good solution --- delete one}
+
+	\begin{itemize}
+		\item What is going on, in one sentence.
+		\item Who proposes what remedy.
+	\end{itemize}
+
+	\takeaway{The claim we are evaluating, stated in one sentence.}
+
+	\source{Outlet or podcast, date --- \link{https://example.com}{link}}
+\end{frame}
+
+%% ------------------------------------------------------------
+%%  Slide 2 of 3 --- restate it in economic terms
+%% ------------------------------------------------------------
+%%  Which model from this section of the course applies?
+%%  Name the market, the agents, the constraint, the margin.
+%%  A figure earns its place here far more often than a list does.
+\begin{frame}{In economic terms}
+
+	\twocol[0.5]{%
+		\begin{itemize}
+			\item The market and the agents.
+			\item The constraint or distortion at work.
+		\end{itemize}
+
+		\begin{keybox}
+			The model from class that this maps onto.
+		\end{keybox}
+	}{%
+		% A figure belongs here:  \pic[0.9]{supply-demand.pdf}
+		% Or draw it in TikZ.  Or keep the column for a short table.
+		% Delete the placeholder below once you have one.
+		\begin{keybox}[colback=white,halign=center,valign=center,height=3.4cm]
+			{\color{InkGray}\itshape Figure goes here}
+		\end{keybox}
+	}
+
+	\takeaway{The economic mechanism, named.}
+\end{frame}
+
+%% ------------------------------------------------------------
+%%  Slide 3 of 3 --- the critical analysis
+%% ------------------------------------------------------------
+%%  Why does the proposed remedy fail, or why does it work?
+%%  Tie it to the forces in the model, not to whether you like it.
+%%  "This policy is bad" is not an analysis; "this policy raises
+%%  the marginal cost of entry, and here is the consequence" is.
+\begin{frame}{Why it fails \quad / \quad Why it works}
+
+	\begin{itemize}
+		\item The economic force the proposal ignores, or exploits.
+		\item What it predicts we should observe.
+		\begin{itemize}
+			\item Evidence, if your source gives you any.
+		\end{itemize}
+	\end{itemize}
+
+	\takeaway{The one thing the class should remember.}
+
+\end{frame}
+
+%% Anything beyond three slides goes after \backupslides --- it is
+%% numbered "backup" and does not count against the three.  You
+%% will not have time to show it.  Uncomment only if you want it
+%% on hand for questions.
+% \backupslides
+% \begin{frame}{Backup: the numbers}
+% \end{frame}
+
+\end{document}

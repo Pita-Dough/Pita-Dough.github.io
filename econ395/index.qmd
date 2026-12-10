@@ -25,6 +25,8 @@ listing:
     sort-ui: false
     filter-ui: false
     page-size: 500
+    template-params:
+      matmax: "4"
   - id: materials
     contents: schedule.yml
     template: ../_templates/materials.ejs
@@ -33,7 +35,11 @@ listing:
     filter-ui: false
     page-size: 500
     template-params:
-      kinds: "lecture-notes,class-notes,handouts,problem-sets,practice-exams"
+      kinds: "course-docs,lecture-notes,class-notes,handouts,problem-sets,exams,practice-exams,templates"
+      kindnames: "exams=Old exams"
+      dropdown: "true"
+      unitkinds: "handouts,problem-sets,exams,practice-exams"
+      units: "1=Foundations (Ch. 0–6);2=Mixing and Information (Ch. 7, 9);3=Incentives and Cooperation (Ch. 14, 15, 10);4=Collective Action (Ch. 11, special topics)"
   - id: schedule
     contents: schedule.yml
     template: ../_templates/schedule.ejs

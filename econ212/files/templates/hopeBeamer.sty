@@ -1,0 +1,533 @@
+%% ============================================================
+%%  hopeBeamer.sty  —  Hope College Presentation Style
+%% ============================================================
+%%  The family look — palette, kpfonts, the orange accent rule,
+%%  the blue ruled head — carried onto a projector.  Built for
+%%  the three-slide lightning talks in ECON 212 (Reports &
+%%  Presentations) and ECON 312 (Research Proposals), and equally
+%%  usable for a full-length lecture or seminar deck.
+%%
+%%  Dependency:  hopeBeamer -> beamer.   (NOT hopeBase.)
+%%
+%%  Why not hopeBase?  hopeBase configures an article-class page:
+%%  geometry margins, parskip, fancyhdr running heads, titlesec
+%%  section rules, enumitem list defaults.  Every one of those
+%%  fights the beamer class — enumitem in particular breaks
+%%  beamer's overlay-aware lists.  So this file is a sibling in
+%%  LOOK, not in code: the four brand colors, the font stack, and
+%%  the \course/\coursetitle/\semester metadata API are restated
+%%  here verbatim so a deck and a handout still read as one
+%%  family.  If the palette ever changes in hopeBase, change it
+%%  in section 3 below too.
+%%
+%%  Usage (a student lightning deck):
+%%      \documentclass[aspectratio=169,11pt]{beamer}
+%%      \usepackage[lightning]{hopeBeamer}
+%%      \course{ECON 212}
+%%      \semester{Fall 2026}
+%%      \team{Team 4 --- Alvarez, Brandt, Chen, Dijkstra}
+%%      \begin{document}
+%%      \begin{frame}{The problem}
+%%        ...
+%%      \end{frame}
+%%      ...two more frames...
+%%      \end{document}
+%%
+%%  Usage (a lecture or seminar deck):
+%%      \documentclass[aspectratio=169,11pt]{beamer}
+%%      \usepackage{hopeBeamer}
+%%      \course{ECON 312}\coursetitle{Intermediate Microeconomics}
+%%      \semester{Fall 2026}
+%%      \title{Profit Maximization}\subtitle{Chapter 20}
+%%      \author{Peter Doe}\date{\today}
+%%      \begin{document}
+%%      \titleframe
+%%      ...
+%%
+%%  Package options:
+%%      sans        set the body in kpfonts sans (default: serif,
+%%                  matching the handouts; math is unchanged)
+%%      lightning   three-frame assignment mode — sets the frame
+%%                  budget to 3 and warns at compile time if the
+%%                  deck runs long
+%%      nonumbers   suppress the frame number in the footer
+%%
+%%  Aspect ratio is a CLASS option, not a package option:
+%%  \documentclass[aspectratio=169]{beamer} for widescreen (the
+%%  default here is beamer's 4:3, which no projector on campus
+%%  has wanted since about 2009).
+%%
+%%  Brand colors from Hope College Public Affairs & Marketing.
+%% ============================================================
+
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{hopeBeamer}[2026/08/28 v1.0 Hope College presentation style (built on beamer)]
+
+\@ifclassloaded{beamer}{}{%
+	\PackageError{hopeBeamer}
+	{hopeBeamer requires the beamer class}
+	{Start the file with \string\documentclass[aspectratio=169,11pt]{beamer}.}}
+
+%% ------------------------------------------------------------
+%%  1. Options
+%% ------------------------------------------------------------
+\newif\ifhope@sans      \hope@sansfalse
+\newif\ifhope@nonums    \hope@nonumsfalse
+\newif\ifhope@lightning \hope@lightningfalse
+
+\DeclareOption{sans}{\hope@sanstrue}
+\DeclareOption{serif}{\hope@sansfalse}
+\DeclareOption{nonumbers}{\hope@nonumstrue}
+\DeclareOption{lightning}{\hope@lightningtrue}
+\DeclareOption*{\PackageWarning{hopeBeamer}{Unknown option `\CurrentOption'}}
+\ProcessOptions\relax
+
+%% ------------------------------------------------------------
+%%  2. Fonts
+%% ------------------------------------------------------------
+%%  Same stack as hopeBase: kpfonts for text and math together,
+%%  with the charter+mathpazo fallback for a thin TeX install
+%%  (a student on a bare MiKTeX, say).  \usefonttheme{professional-
+%%  fonts} stops beamer from substituting its own math fonts, so
+%%  a utility function on a slide sets identically to the same
+%%  function on the handout.
+\RequirePackage[T1]{fontenc}
+\usefonttheme{professionalfonts}
+\IfFileExists{kpfonts.sty}
+{\RequirePackage{kpfonts}}
+{\RequirePackage{charter}\RequirePackage{mathpazo}}
+\ifhope@sans
+\renewcommand{\familydefault}{\sfdefault}
+\else
+\usefonttheme{serif}
+\renewcommand{\familydefault}{\rmdefault}
+\fi
+\RequirePackage{microtype}
+\RequirePackage{etoolbox,xparse}
+\RequirePackage{amsmath}
+\RequirePackage{booktabs,array}
+\RequirePackage[skins]{tcolorbox}
+
+%% ------------------------------------------------------------
+%%  3. Palette (identical to hopeBase — keep the two in step)
+%% ------------------------------------------------------------
+%%  (xcolor is already loaded by beamer; asking for it again with
+%%  options would raise an option clash, so it is requested bare.)
+\RequirePackage{xcolor}
+\definecolor{HopeBlue}{HTML}{002244}   % PMS 289 — prints near-black
+\definecolor{HopeOrange}{HTML}{F46A1F} % PMS 166 — one accent rule only
+\definecolor{InkGray}{HTML}{555555}
+\definecolor{PaperGray}{HTML}{F2F2F2}
+
+%% ------------------------------------------------------------
+%%  4. Metadata
+%% ------------------------------------------------------------
+%%  \course / \coursetitle / \semester are the same commands the
+%%  document styles use, so a deck's preamble looks like a
+%%  handout's.  \team is new and beamer-only: it names the group
+%%  giving the talk, and is what makes a stack of thirty student
+%%  decks sortable at 7:55 in the morning.
+%%
+%%  \title, \subtitle, \author, \institute and \date are beamer's
+%%  own and are left exactly as beamer defines them.
+\newcommand{\course}[1]{\gdef\hope@course{#1}}        % "ECON 212"
+\newcommand{\coursetitle}[1]{\gdef\hope@ctitle{#1}}   % "Principles of Microeconomics"
+\newcommand{\semester}[1]{\gdef\hope@semester{#1}}    % "Fall 2026"
+\newcommand{\team}[1]{\gdef\hope@team{#1}}            % "Team 4 --- Alvarez, Brandt, ..."
+
+\gdef\hope@course{}
+\gdef\hope@ctitle{}
+\gdef\hope@semester{}
+\gdef\hope@team{}
+
+\newcommand{\emailfont}[1]{{\ttfamily #1}}
+
+%% ------------------------------------------------------------
+%%  5. Colors and fonts for beamer's own elements
+%% ------------------------------------------------------------
+\setbeamercolor{normal text}{fg=black,bg=white}
+\setbeamercolor{structure}{fg=HopeBlue}
+\setbeamercolor{alerted text}{fg=HopeOrange}
+\setbeamercolor{title}{fg=HopeBlue}
+\setbeamercolor{subtitle}{fg=InkGray}
+\setbeamercolor{author}{fg=black}
+\setbeamercolor{institute}{fg=InkGray}
+\setbeamercolor{date}{fg=InkGray}
+\setbeamercolor{frametitle}{fg=HopeBlue,bg=}
+\setbeamercolor{framesubtitle}{fg=InkGray}
+\setbeamercolor{item}{fg=HopeBlue}
+\setbeamercolor{caption name}{fg=InkGray}
+\setbeamercolor{section in toc}{fg=HopeBlue}
+\setbeamercolor{footline}{fg=InkGray}
+
+\setbeamercolor{block title}{fg=white,bg=HopeBlue}
+\setbeamercolor{block body}{fg=black,bg=PaperGray}
+\setbeamercolor{block title alerted}{fg=white,bg=HopeOrange}
+\setbeamercolor{block body alerted}{fg=black,bg=HopeOrange!8}
+\setbeamercolor{block title example}{fg=white,bg=InkGray}
+\setbeamercolor{block body example}{fg=black,bg=PaperGray}
+
+\setbeamerfont{title}{size=\LARGE,series=\bfseries}
+\setbeamerfont{subtitle}{size=\large,series=\mdseries,shape=\upshape}
+\setbeamerfont{frametitle}{size=\Large,series=\bfseries}
+\setbeamerfont{framesubtitle}{size=\small,shape=\itshape}
+\setbeamerfont{author}{size=\normalsize}
+\setbeamerfont{institute}{size=\small,shape=\itshape}
+\setbeamerfont{date}{size=\small}
+\setbeamerfont{caption}{size=\footnotesize}
+\setbeamerfont{block title}{size=\normalsize,series=\bfseries}
+
+%% Square blocks, no shadows, no bevels — the same flat rectangle
+%% the keybox has been on paper since v1 of hopeBase.
+\setbeamertemplate{blocks}[rounded=false,shadow=false]
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{caption}{\insertcaption}
+\setbeamersize{text margin left=1.1cm, text margin right=1.1cm}
+
+%% List markers: a small blue square, then a gray dash, then a
+%% gray bullet.  All three survive a grayscale printout.
+\setbeamertemplate{itemize item}{%
+	\raisebox{0.22ex}{\textcolor{HopeBlue}{\rule{0.42em}{0.42em}}}}
+\setbeamertemplate{itemize subitem}{%
+	\textcolor{InkGray}{\rule[0.32ex]{0.5em}{0.6pt}}}
+\setbeamertemplate{itemize subsubitem}{\textcolor{InkGray}{\textbullet}}
+\setbeamertemplate{enumerate item}{%
+	{\color{HopeBlue}\insertenumlabel.}}
+% (a), (b), ... at the second level — matching the \begin{parts}
+% lettering the problem sets and handouts use.
+\setbeamertemplate{enumerate subitem}{%
+	{\color{InkGray}(\alph{enumii})}}
+
+%% ------------------------------------------------------------
+%%  6. Title page — the syllabus banner, on a slide
+%% ------------------------------------------------------------
+%%  Orange rule, title, subtitle, thin blue rule, then the people
+%%  and the course line.  Every element below the title prints
+%%  only if it was set, so a bare \title{...}\titleframe still
+%%  looks deliberate rather than half-filled.
+\setbeamertemplate{title page}{%
+	\vfill
+	{\color{HopeOrange}\rule{\textwidth}{2.5pt}}\par
+	\vskip1.0em
+	{\usebeamerfont{title}\usebeamercolor[fg]{title}\inserttitle\par}%
+	\ifdefvoid{\insertsubtitle}{}{%
+		\vskip0.35em
+		{\usebeamerfont{subtitle}\usebeamercolor[fg]{subtitle}\insertsubtitle\par}}%
+	\vskip0.9em
+	{\color{HopeBlue}\rule{\textwidth}{0.4pt}}\par
+	\vskip0.8em
+	\ifdefvoid{\insertauthor}{}{%
+		{\usebeamerfont{author}\usebeamercolor[fg]{author}\insertauthor\par}\vskip0.25em}%
+	\ifdefempty{\hope@team}{}{%
+		{\usebeamerfont{author}\usebeamercolor[fg]{author}\hope@team\par}\vskip0.25em}%
+	{\usebeamerfont{date}\usebeamercolor[fg]{date}%
+		\ifboolexpr{test{\ifdefempty{\hope@course}}
+			and test{\ifdefempty{\hope@ctitle}}}%
+		{\ifdefvoid{\insertdate}{}{\insertdate}}%
+		{\hope@courseline\ifdefvoid{\insertdate}{}{\hope@dot\insertdate}}\par}%
+	\ifdefvoid{\insertinstitute}{}{%
+		\vskip0.2em{\usebeamerfont{institute}\usebeamercolor[fg]{institute}\insertinstitute\par}}%
+	\vfill
+}
+
+% "ECON 212 --- Principles of Microeconomics", degrading gracefully
+% to whichever half was actually set.
+\newcommand{\hope@courseline}{%
+	\ifdefempty{\hope@course}{}{\hope@course}%
+	\ifdefempty{\hope@ctitle}{}{%
+		\ifdefempty{\hope@course}{}{\;---\;}\hope@ctitle}%
+}
+
+% \titleframe — the title page, wrapped in a plain frame.
+\newcommand{\titleframe}{\begin{frame}[plain]\titlepage\end{frame}}
+
+%% ------------------------------------------------------------
+%%  7. Frame title — blue head over an orange rule
+%% ------------------------------------------------------------
+%%  The paper styles put a 2.5pt orange rule above the title and a
+%%  0.4pt blue rule below it.  A slide has less room and a shorter
+%%  attention span, so it gets one rule: orange, under the head.
+\setbeamertemplate{frametitle}{%
+	\nointerlineskip
+	\@tempdima=\textwidth
+	\advance\@tempdima by\beamer@leftmargin
+	\advance\@tempdima by\beamer@rightmargin
+	\begin{beamercolorbox}[wd=\the\@tempdima,%
+		leftskip=\beamer@leftmargin,rightskip=\beamer@rightmargin]{frametitle}%
+		\vskip0.85em
+		{\usebeamerfont{frametitle}\usebeamercolor[fg]{frametitle}%
+			\insertframetitle\par}%
+		\ifdefvoid{\insertframesubtitle}{}{%
+			\vskip0.1em
+			{\usebeamerfont{framesubtitle}\usebeamercolor[fg]{framesubtitle}%
+				\insertframesubtitle\par}}%
+		\vskip0.3em
+		{\color{HopeOrange}\rule{\textwidth}{1.1pt}}%
+		\vskip0.15em
+	\end{beamercolorbox}%
+}
+
+%% ------------------------------------------------------------
+%%  8. Section page (for decks long enough to have sections)
+%% ------------------------------------------------------------
+%%  Not inserted automatically — \AtBeginSection is left alone on
+%%  purpose, since an automatic section slide would quietly eat a
+%%  third of a lightning talk.  Call \sectionframe where you want
+%%  one.
+\setbeamertemplate{section page}{%
+	\vfill
+	{\color{HopeOrange}\rule{0.18\textwidth}{2.5pt}}\par
+	\vskip0.9em
+	{\usebeamerfont{title}\usebeamercolor[fg]{title}\insertsection\par}%
+	\vskip0.6em
+	{\color{HopeBlue}\rule{\textwidth}{0.4pt}}\par
+	\vfill
+}
+\newcommand{\sectionframe}{\begin{frame}[plain]\sectionpage\end{frame}}
+
+\setbeamertemplate{section in toc}{%
+	\leavevmode{\color{HopeBlue}\inserttocsectionnumber.}~\inserttocsection\par}
+
+%% ------------------------------------------------------------
+%%  9. Footer — course, term, team, and where you are
+%% ------------------------------------------------------------
+%%  A hairline and one line of small gray type: identity at the
+%%  left, position at the right.  This is where a student deck
+%%  says whose it is, which is why these decks need no title
+%%  slide and can spend all three frames on economics.
+\newcommand{\hope@dot}{\,\textperiodcentered\,}
+
+\newcommand{\hope@footleft}{%
+	\ifdefempty{\hope@course}{}{\hope@course}%
+	\ifdefempty{\hope@semester}{}{%
+		\ifdefempty{\hope@course}{}{\hope@dot}\hope@semester}%
+	\ifdefempty{\hope@team}{}{%
+		\ifboolexpr{test{\ifdefempty{\hope@course}}
+			and test{\ifdefempty{\hope@semester}}}{}{\hope@dot}\hope@team}%
+}
+
+% Total frames.  \hope@mainframes is written to the .aux by
+% \backupslides (see section 12) so the denominator counts the
+% talk, not the appendix; without it, beamer's own total is used.
+% Either way it takes two compiles to settle, like any \pageref.
+\newcommand{\hope@totalframes}{%
+	\ifcsname hope@mainframes\endcsname\hope@mainframes\else
+	\inserttotalframenumber\fi}
+
+\newcommand{\hope@footright}{%
+	\ifhope@nonums\else
+	\ifhope@backup\itshape backup\else
+	\insertframenumber\,/\,\hope@totalframes
+	\fi\fi}
+
+%  Inside a footline template \textwidth is the FULL paper width,
+%  not the frame's text width — so the usable width is measured
+%  once, at \begin{document}, and used explicitly below.  (Using
+%  \textwidth here instead produces a footer overfull by exactly
+%  the two margins, on every single slide.)
+\newlength{\hope@footwidth}
+\AtBeginDocument{%
+	\setlength{\hope@footwidth}{%
+		\dimexpr\paperwidth-\beamer@leftmargin-\beamer@rightmargin\relax}}
+
+%  With no course, no term, no team and no frame numbers there is
+%  nothing to print — and a hairline ruled under nothing is just
+%  a hairline.  Drop the whole footer in that case.
+\setbeamertemplate{footline}{%
+	\ifhope@nonums
+	\ifboolexpr{test{\ifdefempty{\hope@course}}
+		and test{\ifdefempty{\hope@semester}}
+		and test{\ifdefempty{\hope@team}}}{}{\hope@footline}%
+	\else
+	\hope@footline
+	\fi
+}
+
+\newcommand{\hope@footline}{%
+	\leavevmode
+	\hbox to\paperwidth{%
+		\hskip\beamer@leftmargin
+		\vbox{%
+			\hbox{{\color{HopeBlue!30}\rule{\hope@footwidth}{0.4pt}}}%
+			\vskip0.35em
+			\hbox to\hope@footwidth{\scriptsize\color{InkGray}%
+				\hope@footleft\hfill\hope@footright}%
+			\vskip0.85em}%
+		\hskip\beamer@rightmargin}%
+}
+
+%% ------------------------------------------------------------
+%% 10. keybox — the family callout, unchanged
+%% ------------------------------------------------------------
+%%  Same gray fill and blue left rule as every handout, so a
+%%  definition a student saw on paper is recognizable on screen.
+\newtcolorbox{keybox}[1][]{%
+	enhanced,
+	colback   = PaperGray,
+	colframe  = HopeBlue,
+	boxrule   = 0pt, leftrule = 3pt, arc = 1pt,
+	left = 8pt, right = 8pt, top = 6pt, bottom = 6pt,
+	before skip = 0.7em, after skip = 0.8em,
+	fonttitle = \bfseries\color{white},
+	coltitle  = white,
+	#1}
+
+%% ------------------------------------------------------------
+%% 11. Slide-level idioms
+%% ------------------------------------------------------------
+
+% \takeaway{...} — the one sentence the slide exists to deliver.
+% Sits at the foot of the frame under a short orange rule.  A
+% lightning talk that ends each slide with one of these is a
+% lightning talk with an argument.
+\newcommand{\takeaway}[1]{%
+	\par\vfill
+	\noindent{\color{HopeOrange}\rule[0.28ex]{1.5em}{1.2pt}}\;%
+	{\bfseries\color{HopeBlue}#1}\par
+}
+
+% \source{...} — attribution for the article, podcast, or video
+% under analysis.  Last thing on the frame; small and gray, so it
+% documents without competing.
+\newcommand{\source}[1]{%
+	\par\vfill
+	\noindent{\scriptsize\color{InkGray}Source:~#1\par}%
+}
+
+% \twocol[0.5]{left}{right} — two top-aligned columns with a
+% civilized gutter.  For overlays (\pause, \onslide) inside a
+% column, use beamer's own columns environment instead: these
+% arguments are read whole, and an overlay command inside an
+% argument will not survive the trip.
+\NewDocumentCommand{\twocol}{O{0.5} +m +m}{%
+	\begin{columns}[T,onlytextwidth]
+		\begin{column}{\dimexpr#1\textwidth-0.6em\relax}#2\end{column}%
+		\hfill
+		\begin{column}{\dimexpr\textwidth-#1\textwidth-0.6em\relax}#3\end{column}%
+	\end{columns}%
+}
+
+% \pic[0.7]{file} — centered image, width as a fraction of the
+% text width.  Same signature as hopeHW's.
+\newcommand{\pic}[2][0.7]{%
+	\begin{center}\includegraphics[width=#1\textwidth]{#2}\end{center}}
+
+\newcommand{\link}[2]{\href{#1}{\underline{#2}}}
+\providecommand{\say}[1]{``#1''}
+
+% Math shortcuts, identical to hopeHW's.
+\newcommand{\pd}[2]{\frac{\partial #1}{\partial #2}}
+\newcommand{\dd}[2]{\frac{d #1}{d #2}}
+\newcommand{\lag}{\mathcal{L}}
+\newcommand{\st}{\ \text{s.t.}\ \ }
+
+% \hopeqr{url}[caption] — a QR code, for putting the source in
+% the audience's pocket rather than reading a URL aloud.  Degrades
+% to the bare URL if the qrcode package is missing, so a student
+% deck still compiles on a thin TeX install.
+%%  (The availability test sets a switch first and the definitions
+%%  follow outside it: a `#' inside an \IfFileExists argument would
+%%  have to be doubled, which is a footgun nobody needs.)
+\newif\ifhope@qr
+\IfFileExists{qrcode.sty}{\hope@qrtrue}{\hope@qrfalse}
+\ifhope@qr
+\RequirePackage{qrcode}
+\qrset{height=1.7cm, level=M}
+\NewDocumentCommand{\hopeqr}{O{} m O{}}{%
+	\begin{minipage}{2.0cm}\centering
+		\qrcode[#1]{#2}\par
+		\ifstrempty{#3}{}{\vspace{2pt}{\tiny\color{InkGray}#3\par}}%
+	\end{minipage}%
+}
+\else
+\NewDocumentCommand{\hopeqr}{O{} m O{}}{%
+	{\scriptsize\color{InkGray}\texttt{#2}}%
+}
+\fi
+
+% \begin{Rcode} ... \end{Rcode} — R, highlighted the same way it
+% is in the problem sets.  The frame must be marked [fragile].
+\newif\ifhope@lst
+\IfFileExists{listings.sty}{\hope@lsttrue}{\hope@lstfalse}
+\ifhope@lst
+	\RequirePackage{listings}%
+	\lstdefinelanguage{Rlang}{%
+		keywords={function,if,else,repeat,while,for,in,next,break,
+			TRUE,FALSE,NULL,NA,Inf,NaN,library,require,return},
+		otherkeywords={<-,<<-,\%>\%,|>,\%in\%},
+		sensitive=true,
+		morecomment=[l]{\#},
+		morestring=[b]",
+		morestring=[b]',
+	}%
+	\lstnewenvironment{Rcode}{%
+		\lstset{language=Rlang,
+			basicstyle       = \ttfamily\small,
+			keywordstyle     = \bfseries\color{HopeBlue},
+			commentstyle     = \itshape\color{InkGray},
+			stringstyle      = \color{InkGray},
+			showstringspaces = false,
+			columns          = fullflexible,
+			backgroundcolor  = \color{PaperGray},
+			frame            = l,
+			framerule        = 2pt,
+			rulecolor        = \color{HopeBlue},
+			xleftmargin      = 10pt,
+			framexleftmargin = 6pt,
+			aboveskip        = 0.7em,
+			belowskip        = 0.7em,
+			breaklines       = true,
+			tabsize          = 2}%
+	}{}%
+\fi
+
+%% ------------------------------------------------------------
+%% 12. Backup slides and the frame budget
+%% ------------------------------------------------------------
+%%  \backupslides starts an appendix whose frames are numbered
+%%  "backup" rather than 4, 5, 6 — so the deck still reads as
+%%  three slides, and the footer's denominator still says 3.  The
+%%  count is written to the .aux, so it settles on the second
+%%  compile.
+\newif\ifhope@backup \hope@backupfalse
+\newcounter{hope@main}
+
+\newcommand{\backupslides}{%
+	\setcounter{hope@main}{\value{framenumber}}%
+	\immediate\write\@auxout{%
+		\string\gdef\string\hope@mainframes{\the\value{framenumber}}}%
+	\hope@backuptrue
+	\appendix
+}
+
+%%  \framebudget{n} — warn at compile time if the talk (backup
+%%  slides excluded) runs to more than n frames.  The `lightning'
+%%  option sets it to 3, which is what both assignments allow.
+%%  \framebudget{0} switches the check off.  A warning, not an
+%%  error: the deck still compiles, and the student still has
+%%  time to cut a slide before 8:00AM.
+\newcommand{\framebudget}[1]{\gdef\hope@budget{#1}}
+\ifhope@lightning\framebudget{3}\else\framebudget{0}\fi
+
+\AtEndDocument{%
+	\ifnum\hope@budget>0
+	\@tempcnta=\ifhope@backup\value{hope@main}\else\value{framenumber}\fi\relax
+	\ifnum\@tempcnta>\hope@budget\relax
+	\PackageWarningNoLine{hopeBeamer}{%
+		This deck runs to \the\@tempcnta\space frames; the assignment
+		allows \hope@budget.\MessageBreak
+		Cut it, or move the extra frames after \string\backupslides}%
+	\fi\fi
+}
+
+%% ------------------------------------------------------------
+%% 13. Hyperlinks (beamer loads hyperref itself; recolor it)
+%% ------------------------------------------------------------
+\hypersetup{colorlinks=true,
+	linkcolor=HopeBlue, urlcolor=HopeBlue, citecolor=HopeBlue,
+	breaklinks=true}
+
+\endinput
+%% ============================================================
+%%  END OF hopeBeamer.sty
+%% ============================================================
